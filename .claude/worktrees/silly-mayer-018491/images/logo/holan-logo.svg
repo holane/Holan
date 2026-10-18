@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3AA8FF"/><stop offset="1" stop-color="#0057D9"/></linearGradient><radialGradient id="glow" cx="0.3" cy="0.2" r="0.8"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.28"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient></defs>
+<rect width="1024" height="1024" rx="228" fill="url(#bg)"/><rect width="1024" height="1024" rx="228" fill="url(#glow)"/>
+  <!-- Ossicones -->
+  <g fill="#FFFFFF">
+    <rect x="404" y="232" width="52" height="150" rx="26" transform="rotate(-12 430 307)"/>
+    <rect x="568" y="232" width="52" height="150" rx="26" transform="rotate(12 594 307)"/>
+  </g>
+  <circle cx="414" cy="236" r="44" fill="#FFD25A"/>
+  <circle cx="610" cy="236" r="44" fill="#FFD25A"/>
+  <!-- Ears -->
+  <g fill="#FFFFFF">
+    <ellipse cx="300" cy="438" rx="98" ry="46" transform="rotate(-24 300 438)"/>
+    <ellipse cx="724" cy="438" rx="98" ry="46" transform="rotate(24 724 438)"/>
+  </g>
+  <g fill="#BFDFFF">
+    <ellipse cx="306" cy="440" rx="56" ry="20" transform="rotate(-24 306 440)"/>
+    <ellipse cx="718" cy="440" rx="56" ry="20" transform="rotate(24 718 440)"/>
+  </g>
+  <!-- Head -->
+  <path fill="#FFFFFF" d="M512 330C626 330 690 388 690 484C690 556 664 598 652 636C694 676 706 726 694 772C676 842 600 874 512 874C424 874 348 842 330 772C318 726 330 676 372 636C360 598 334 556 334 484C334 388 398 330 512 330Z"/>
+  <!-- Spots -->
+  <g fill="#D7EBFF">
+    <path d="M512 380c30 0 52 18 52 42s-22 40-52 40-52-16-52-40 22-42 52-42Z"/>
+    <circle cx="398" cy="470" r="22"/>
+    <circle cx="626" cy="470" r="22"/>
+  </g>
+  <!-- Muzzle -->
+  <ellipse cx="512" cy="772" rx="160" ry="92" fill="#E8F3FF"/>
+  <!-- Eyes -->
+  <g fill="#0B2540">
+    <circle cx="438" cy="566" r="36"/>
+    <circle cx="586" cy="566" r="36"/>
+  </g>
+  <g fill="#FFFFFF">
+    <circle cx="450" cy="552" r="11"/>
+    <circle cx="598" cy="552" r="11"/>
+  </g>
+  <!-- Nostrils -->
+  <g fill="#0A5FC0">
+    <ellipse cx="466" cy="764" rx="15" ry="20"/>
+    <ellipse cx="558" cy="764" rx="15" ry="20"/>
+  </g>
+  <!-- Smile -->
+  <path d="M478 818q34 22 68 0" fill="none" stroke="#0A5FC0" stroke-width="14" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,10 @@
+{
+    "extension_name": {
+        "message": "Holan",
+        "description": "The display name for the extension."
+    },
+    "extension_description": {
+        "message": "Chat with Apple Intelligence on-device, directly from your Chrome toolbar.",
+        "description": "Description of what the extension does."
+    }
+}

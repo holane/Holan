@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+
+# Xcode per-user state
+xcuserdata/
+DerivedData/
+build/
+
+# Packaged browser extensions and their signing keys — never commit these
+*.crx
+*.pem
+*.xpi
+*.zip
