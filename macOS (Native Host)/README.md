@@ -29,7 +29,17 @@ xcrun swiftc -O -o /tmp/HolanNativeHost \
 
 ## Registering it with the browsers
 
-A browser only launches a host it has a manifest for. Write those manifests with:
+A browser only launches a host it has a manifest for. The quickest way, with or
+without Holan.app installed:
+
+```sh
+"macOS (Native Host)/install.sh"
+```
+
+It builds the host into `~/Library/Application Support/Holan/` (or reuses the
+copy embedded in `/Applications/Holan.app`), ad-hoc signs it, registers it with
+every installed browser and pings it to confirm Foundation Models answers.
+`install.sh --uninstall` reverts it. Under the hood it runs:
 
 ```sh
 /Applications/Holan.app/Contents/MacOS/HolanNativeHost --install
