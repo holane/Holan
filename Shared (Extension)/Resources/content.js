@@ -18,7 +18,6 @@ const PLATFORM = Object.freeze({
     // Holan is the toolbar popup (manifest `action.default_popup`).
     panel: 'popup',
     extensionsPage: 'Safari Settings › Extensions',
-    exposesOsVersion: false,
 });
 
 const USES_PROMISES = PLATFORM.usesPromises;

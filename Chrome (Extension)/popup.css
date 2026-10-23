@@ -9,9 +9,10 @@
     color-scheme: dark;
     --accent: #007EE4;
     --bg: #0a0a0a;
-    --panel: var(--bg);
-    --input-panel: rgba(22, 22, 22, 0.54);
-    --input-panel-focus: rgba(24, 24, 24, 0.68);
+    /* What Safari's translucent --panel resolves to over the macOS popover
+       material. Chrome and Firefox draw nothing behind the page, so a
+       translucent panel there would just read as near-black. */
+    --panel: #1b1b1b;
     --overlay-panel: #0c0c0c;
     --surface: #1c1c1c;
     --surface-2: #232323;
@@ -27,9 +28,7 @@ body[data-theme="light"] {
     color-scheme: light;
     --accent: #007EE4;
     --bg: #f6f6f6;
-    --panel: var(--bg);
-    --input-panel: rgba(255, 255, 255, 0.72);
-    --input-panel-focus: rgba(255, 255, 255, 0.86);
+    --panel: #f9f9f9;
     --overlay-panel: #ffffff;
     --surface: #efefef;
     --surface-2: #e7e7e7;
@@ -61,8 +60,6 @@ body {
     color: var(--text);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto auto;
     grid-template-columns: minmax(0, 1fr);
@@ -882,7 +879,7 @@ body[data-theme="light"] .toast {
 }
 
 .input-card {
-    background: var(--input-panel);
+    background: #161616;
     border: 1px solid rgba(255, 255, 255, 0.06);
     border-radius: 18px;
     padding: 8px 8px 6px;
@@ -890,24 +887,22 @@ body[data-theme="light"] .toast {
     flex-direction: column;
     gap: 6px;
     position: relative;
-    -webkit-backdrop-filter: blur(18px) saturate(1.35);
-    backdrop-filter: blur(18px) saturate(1.35);
     transition: border-color 180ms ease, background 180ms ease, box-shadow 180ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .input-card:focus-within {
     border-color: rgba(0, 126, 228, 0.45);
-    background: var(--input-panel-focus);
+    background: #181818;
     box-shadow: 0 10px 30px rgba(0, 126, 228, 0.08);
     transform: translateY(-1px);
 }
 
 body[data-theme="light"] .input-card {
-    background: var(--input-panel);
+    background: #f0f0f0;
     border-color: rgba(0, 0, 0, 0.06);
 }
 body[data-theme="light"] .input-card:focus-within {
-    background: var(--input-panel-focus);
+    background: #eaeaea;
     border-color: rgba(0, 126, 228, 0.45);
 }
 

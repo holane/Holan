@@ -94,7 +94,6 @@ const I18N = {
           readableSnapshot: 'Readable snapshot',
           general: 'General', model: 'Model', data: 'Data',
           connected: 'On-device · Apple Intelligence', notConnected: 'On-device model unavailable',
-          aiDeviceDetected: 'Replies are generated on this Mac by Apple Intelligence. Nothing is sent to a server.',
           assistant: 'Assistant',
           modelHint: 'Replies run on-device with Apple Intelligence. No API key needed; nothing leaves your device.',
           bridgeConnected: 'Connected', bridgeNotConnected: 'Apple Intelligence unavailable — replies are simulated',
@@ -147,7 +146,6 @@ const I18N = {
           readableSnapshot: 'Snapshot lisible',
           general: 'Général', model: 'Modèle', data: 'Données',
           connected: 'Sur l\'appareil · Apple Intelligence', notConnected: 'Modèle sur l\'appareil indisponible',
-          aiDeviceDetected: "Les réponses sont générées sur ce Mac par Apple Intelligence. Rien n'est envoyé à un serveur.",
           assistant: 'Assistant',
           modelHint: 'Les réponses sont générées sur l\'appareil avec Apple Intelligence. Aucune clé API ; rien ne quitte votre appareil.',
           bridgeConnected: 'Connecté', bridgeNotConnected: 'Apple Intelligence indisponible — les réponses sont simulées',
@@ -221,10 +219,6 @@ const state = {
     modelSettings: normalizeModelSettings(null),
     // provider id -> { kind: 'pending'|'ok'|'error', text } for the key check line
     keyStatus: {},
-    // Filled by detectAppleIntelligenceDevice() (Chrome/Firefox): whether the
-    // machine the browser runs on could run Apple Intelligence (Apple Silicon
-    // Mac on macOS 26+).
-    appleIntelligence: { checked: false, capable: false, os: '', arch: '', osMajor: 0 },
 };
 
 // ── Utilities ─────────────────────────────────────────────
@@ -285,74 +279,6 @@ async function sendToBackground(message) {
     } catch (err) {
         console.warn('[Holan popup] background message failed', err);
         return null;
-    }
-}
-
-// ── Apple Intelligence device detection ───────────────────
-// Chrome and Firefox cannot load Apple's Foundation Models themselves, but they
-// can detect whether the machine could run them: runtime.getPlatformInfo
-// exposes the OS and CPU architecture, and on Chrome the User-Agent Client
-// Hints high-entropy values expose the real macOS version (the classic
-// user-agent string is frozen at 10.15.7). Firefox ships no Client Hints, so
-// the OS version is unreadable there — see detectAppleIntelligenceDevice().
-// Safari needs none of this: the host app reports availability directly.
-function getPlatformInfo() {
-    if (!api?.runtime?.getPlatformInfo) return Promise.resolve(null);
-    if (USES_PROMISES) return api.runtime.getPlatformInfo();
-    return new Promise(resolve => {
-        try {
-            chrome.runtime.getPlatformInfo(info => {
-                resolve(chrome.runtime.lastError ? null : info);
-            });
-        } catch (_) {
-            resolve(null);
-        }
-    });
-}
-
-async function detectAppleIntelligenceDevice() {
-    const result = { checked: true, capable: false, os: '', arch: '', osMajor: 0 };
-    try {
-        const info = await getPlatformInfo();
-        result.os = info?.os || '';
-        result.arch = info?.arch || '';
-
-        if (navigator.userAgentData?.getHighEntropyValues) {
-            const hints = await navigator.userAgentData
-                .getHighEntropyValues(['platformVersion', 'architecture'])
-                .catch(() => null);
-            result.osMajor = parseInt(hints?.platformVersion, 10) || 0;
-            if (!result.arch && hints?.architecture) result.arch = hints.architecture;
-        }
-
-        const isMac = result.os === 'mac' || navigator.userAgentData?.platform === 'macOS';
-        // Firefox reports Apple Silicon as `aarch64`, Chromium as `arm64`.
-        const isAppleSilicon = /^(arm|aarch)/i.test(result.arch);
-        // Foundation Models (used by Holan for Safari and the Holan app)
-        // requires Apple Silicon and macOS 26+. Where the browser exposes no
-        // readable OS version, Apple Silicon stands in for it — every Apple
-        // Silicon Mac (M1 onwards) can run macOS 26. This only gates an
-        // informational hint, so the looser test is safe.
-        const osOk = PLATFORM.exposesOsVersion
-            ? result.osMajor >= 26
-            : (result.osMajor === 0 || result.osMajor >= 26);
-        result.capable = isMac && isAppleSilicon && osOk;
-    } catch (err) {
-        console.warn('[Holan popup] Apple Intelligence detection failed', err);
-    }
-    state.appleIntelligence = result;
-    updateAppleIntelligenceHint();
-    return result;
-}
-
-// Shows a hint in Settings and Onboarding when the device supports Apple
-// Intelligence, pointing at the Safari extension / app for on-device replies.
-function updateAppleIntelligenceHint() {
-    const visible = !!state.appleIntelligence?.capable;
-    for (const el of [els.appleIntelligenceHint, els.onboardingAppleIntelligenceHint]) {
-        if (!el) continue;
-        el.textContent = i18n().aiDeviceDetected || '';
-        el.hidden = !visible;
     }
 }
 
@@ -430,8 +356,6 @@ const els = {
     settingProofread: $('setting-proofread'),
     proofreadResetSites: $('proofread-reset-sites'),
     // Chrome/Firefox: shown only when the device could run Apple Intelligence.
-    appleIntelligenceHint: $('apple-intelligence-hint'),
-    onboardingAppleIntelligenceHint: $('onboarding-apple-intelligence-hint'),
     // Safari: the always-on "replies run on-device" note.
     onDeviceHint:      $('ondevice-hint'),
     onboardingOnDeviceHint: $('onboarding-ondevice-hint'),
@@ -478,7 +402,6 @@ async function boot() {
         await loadCustomActions();
         if (!HAS_SAFARI_BRIDGE) {
             // Safari's loadPrefs() already read availability from the host app.
-            detectAppleIntelligenceDevice(); // async, updates its hint when done
             refreshOnDeviceStatus();         // async, gates sending once it lands
         }
         await loadArchives();
@@ -1339,7 +1262,6 @@ async function refreshOnDeviceStatus() {
         reason: res?.reason || '',
     };
     updateSettingsStatus();
-    updateAppleIntelligenceHint();
     return state.onDevice;
 }
 
@@ -1421,7 +1343,6 @@ function applyLocalizedTexts() {
     document.documentElement.lang = state.prefs.language;
     document.documentElement.dir = state.prefs.language === 'ar' ? 'rtl' : 'ltr';
     updateSettingsStatus();
-    updateAppleIntelligenceHint();
     renderCustomActionsSettings();
     renderComparePill();
     syncProofreadSettings();

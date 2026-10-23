@@ -17,8 +17,6 @@ const PLATFORM = Object.freeze({
     panel: 'sidePanel',
     // Where to reload the extension so the browser re-reads the manifest.
     extensionsPage: 'chrome://extensions',
-    // User-Agent Client Hints expose the real macOS version.
-    exposesOsVersion: true,
 });
 
 const USES_PROMISES = PLATFORM.usesPromises;

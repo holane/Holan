@@ -17,9 +17,6 @@ const PLATFORM = Object.freeze({
     panel: 'popup',
     // Where to reload the extension so the browser re-reads the manifest.
     extensionsPage: 'about:debugging',
-    // Firefox ships no User-Agent Client Hints and freezes the macOS version in
-    // the user-agent string, so the OS version is unreadable.
-    exposesOsVersion: false,
 });
 
 const USES_PROMISES = PLATFORM.usesPromises;
