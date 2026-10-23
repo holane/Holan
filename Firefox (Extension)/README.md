@@ -6,7 +6,7 @@ the files here. It shares every script, `popup.html` and `popup.css` with the
 Chrome and Safari builds; Firefox's differences live in
 `Extension (Source)/platforms/firefox/` (`platform.js`, `manifest.json`).
 
-Requires Firefox 140+ (desktop). Holan opens as the toolbar popup, like the
+Requires Firefox 142+ (desktop). Holan opens as the toolbar popup, like the
 Safari build. Firefox for Android is not a supported target (no native
 messaging there).
 
@@ -35,7 +35,7 @@ Apple's Foundation Models, reached through the stdio native-messaging host in
 `macOS (Native Host)/`. Register it once before first use:
 
 ```sh
-/Applications/Holan.app/Contents/MacOS/HolanNativeHost --install
+"macOS (Native Host)/install.sh"
 ```
 
 Until that runs, sending shows "Holan's on-device bridge is not registered".
@@ -54,9 +54,9 @@ not use the Safari native Swift host app.
 | "Open Holan" shortcut | `open-holan` command handled in `background.js` | `_execute_action`, handled by Firefox itself |
 | Background | MV3 service worker | MV3 event page (`background.scripts`) |
 | Extension ID | assigned by the store | `browser_specific_settings.gecko.id`, required for AMO |
-| Data collection | n/a | `gecko.data_collection_permissions`, required by AMO since Firefox 140 |
+| Data collection | n/a | `gecko.data_collection_permissions`, supported since Firefox 142 |
 
-Two shared-code details differ too, both driven by `platform.js`:
+One shared-code detail differs too, driven by `platform.js`:
 
 - **Namespace detection.** The shared sources used `typeof browser !== 'undefined'`
   for two unrelated questions: "does this API return promises?" and "is there a
@@ -64,8 +64,3 @@ Two shared-code details differ too, both driven by `platform.js`:
   those are now the explicit `USES_PROMISES` and `HAS_SAFARI_BRIDGE` constants,
   derived from `PLATFORM` and prepended to `background.js`, `popup.js` and
   `content.js` by the build.
-- **Apple Intelligence hint.** Firefox ships no User-Agent Client Hints and
-  freezes the macOS version in its user-agent, so the macOS 26 check cannot run.
-  Apple Silicon (reported as `aarch64` rather than Chromium's `arm64`) stands in
-  for it — every Apple Silicon Mac can run macOS 26, and this only gates an
-  informational hint pointing at the Safari build.

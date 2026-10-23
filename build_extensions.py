@@ -31,9 +31,16 @@ Usage:
     python3 build_extensions.py            # write all three folders
     python3 build_extensions.py chrome     # only some browsers
     python3 build_extensions.py --check    # exit 1 if any output is stale
+    python3 build_extensions.py --zip firefox   # also write dist/holan-firefox-<version>.zip
+
+--zip packages straight from the rendered files, never from the output folder,
+so nothing Finder adds (.DS_Store, __MACOSX/, a stray Holan.zip) can end up in
+what gets uploaded to AMO or the Chrome Web Store.
 """
 
 import argparse
+import json
+import zipfile
 import re
 import subprocess
 import sys
@@ -43,6 +50,12 @@ ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / 'Extension (Source)'
 SHARED = SOURCE / 'shared'
 PLATFORMS = SOURCE / 'platforms'
+
+DIST = ROOT / 'dist'
+# Docs for whoever opens the folder; the stores don't want them in the package.
+NOT_PACKAGED = {'README.md'}
+# Safari ships inside the Xcode app, never as an uploaded archive.
+PACKAGEABLE = {'chrome', 'firefox'}
 
 TARGETS = {
     'chrome': ROOT / 'Chrome (Extension)',
@@ -186,12 +199,32 @@ def check_syntax(paths):
     return ok
 
 
+def package(browser, files):
+    """Write dist/holan-<browser>-<version>.zip with manifest.json at its root."""
+    version = json.loads(files['manifest.json'])['version']
+    DIST.mkdir(exist_ok=True)
+    archive = DIST / f'holan-{browser}-{version}.zip'
+    with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED) as zf:
+        for rel in sorted(files):
+            if rel in NOT_PACKAGED:
+                continue
+            # Fixed timestamp: the same sources always give the same archive.
+            info = zipfile.ZipInfo(rel, date_time=(1980, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            zf.writestr(info, files[rel])
+    print(f'packaged {archive.relative_to(ROOT)}')
+    return archive
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('browsers', nargs='*', metavar='browser',
                         help=f'any of {", ".join(TARGETS)} (default: all)')
     parser.add_argument('--check', action='store_true',
                         help='write nothing; exit 1 if an output folder is out of date')
+    parser.add_argument('--zip', action='store_true',
+                        help='also write a store-ready archive per browser into dist/')
     args = parser.parse_args()
     browsers = args.browsers or list(TARGETS)
     unknown = set(browsers) - TARGETS.keys()
@@ -234,6 +267,10 @@ def main():
         sys.exit(1)
     if args.check and out_of_date:
         sys.exit('out of date: run python3 build_extensions.py')
+    if args.zip and not args.check:
+        for browser in browsers:
+            if browser in PACKAGEABLE:
+                package(browser, rendered[browser])
 
 
 if __name__ == '__main__':
