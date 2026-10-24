@@ -4,7 +4,7 @@
     {
       "name": "holan-panel-harness",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8765", "--directory", "/private/tmp/claude-501/-Users-davidamouzou-Projects-Holan/900fe317-eda4-4857-b139-1f70cce9d3a9/scratchpad/harness"],
+      "runtimeArgs": ["-I", "/private/tmp/claude-501/-Users-davidamouzou-Projects-Holan/6d95dd7f-6769-4dc6-884b-3265d1641107/scratchpad/harness/serve.py", "8765"],
       "port": 8765
     }
   ]
