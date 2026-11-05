@@ -253,7 +253,7 @@ async function sendNative(message) {
     // preferences, archives and conversations stay in storage.local.
     if (!HAS_SAFARI_BRIDGE || !api?.runtime?.sendNativeMessage) return null;
     try {
-        return await api.runtime.sendNativeMessage(message);
+        return await api.runtime.sendNativeMessage(PLATFORM.safariAppId, message);
     } catch (err) {
         console.warn('[Holan popup] native bridge failed', err);
         return null;
