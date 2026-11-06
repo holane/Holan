@@ -52,6 +52,7 @@ enum Install {
         .init(dir: "Microsoft Edge",             apps: ["Microsoft Edge"],       family: .chromium),
         .init(dir: "Vivaldi",                    apps: ["Vivaldi"],              family: .chromium),
         .init(dir: "Arc/User Data",              apps: ["Arc"],                  family: .chromium),
+        .init(dir: "Dia/User Data",              apps: ["Dia"],                  family: .chromium),
         // Every Firefox channel shares one manifest directory.
         .init(dir: "Mozilla",
               apps: ["Firefox", "Firefox Developer Edition", "Firefox Nightly"],
