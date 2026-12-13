@@ -50,7 +50,6 @@ enum AppTheme: String, CaseIterable, Identifiable, Hashable {
 enum PrefsKey {
     static let language        = "holan.language"
     static let theme           = "holan.theme"
-    static let onboarded       = "holan.onboarded"
     static let hotKeyCode      = "holan.quickAsk.hotKeyCode"
     static let hotKeyModifiers = "holan.quickAsk.hotKeyModifiers"
     static let hotKeyDisplay   = "holan.quickAsk.hotKeyDisplay"
@@ -73,9 +72,13 @@ final class AppState {
     /// Quick actions shown in the QuickAsk floating panel.
     var quickActions: [QuickAction]
 
-    /// Set by QuickAskModel when the on-device model is unavailable; unused in
-    /// the companion window but kept so QuickAsk.swift compiles unchanged.
-    var showOnboarding: Bool = false
+    /// Set by Quick Ask when the on-device model can't answer, so the next
+    /// time the window opens it lands on the Apple Intelligence row.
+    var revealAppleIntelligence: Bool = false
+
+    /// Tab the companion window should switch to next time it shows, set
+    /// when a desktop widget opens Holan.
+    var requestedTab: CompanionTab?
 
     var language: AppLanguage {
         didSet { SharedPreferences.defaults.set(language.rawValue, forKey: PrefsKey.language) }
@@ -90,14 +93,27 @@ final class AppState {
         }
     }
 
-    var isOnDeviceModelAvailable: Bool {
+    /// Last known Apple Intelligence state, kept as stored state so the views
+    /// showing it redraw when `refreshOnDeviceAvailability()` sees it change.
+    private(set) var isOnDeviceModelAvailable: Bool
+
+    /// Read live: the model comes and goes (switched on, downloaded, unloaded).
+    var canGenerate: Bool {
+        refreshOnDeviceAvailability()
+        return isOnDeviceModelAvailable
+    }
+
+    func refreshOnDeviceAvailability() {
+        let now = Self.readOnDeviceAvailability()
+        if now != isOnDeviceModelAvailable { isOnDeviceModelAvailable = now }
+    }
+
+    private static func readOnDeviceAvailability() -> Bool {
         if #available(macOS 26.0, *) {
             return FoundationModelService.isAvailable
         }
         return false
     }
-
-    var canGenerate: Bool { isOnDeviceModelAvailable }
 
     init() {
         self.quickActions = [
@@ -110,14 +126,10 @@ final class AppState {
             ?? AppState.detectSystemLanguage()
         self.theme = AppTheme(rawValue: defaults.string(forKey: PrefsKey.theme) ?? "") ?? .system
         self.quickAskHotKey = HotKeyCombo.load(from: defaults)
+        self.isOnDeviceModelAvailable = AppState.readOnDeviceAvailability()
     }
 
     func l10n(_ key: L10nKey) -> String { L10n.string(key, in: language) }
-
-    func completeOnboarding() {
-        SharedPreferences.defaults.set(true, forKey: PrefsKey.onboarded)
-        showOnboarding = false
-    }
 
     private static func detectSystemLanguage() -> AppLanguage {
         let raw = (Locale.preferredLanguages.first ?? "en").lowercased()

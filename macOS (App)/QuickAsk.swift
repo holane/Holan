@@ -228,7 +228,7 @@ final class QuickAskModel {
         // model can't answer.
         guard state.canGenerate else {
             errorText = state.l10n(.needOnDevice)
-            state.showOnboarding = true
+            state.revealAppleIntelligence = true
             return
         }
 

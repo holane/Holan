@@ -6,6 +6,8 @@
 	<array>
 		<string>group.com.davidamz.Holan</string>
 	</array>
+	<key>com.apple.security.personal-information.calendars</key>
+	<true/>
 	<key>com.apple.security.temporary-exception.files.home-relative-path.read-write</key>
 	<array>
 		<string>/Library/Mobile Documents/com~apple~CloudDocs/</string>

@@ -14,7 +14,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
     }
 
-    // Keep the app alive in the menu bar after the companion window is closed.
+    // holan://widgets, sent by a click on a desktop widget.
+    func application(_ application: NSApplication, open urls: [URL]) {
+        guard urls.contains(where: { $0.scheme == "holan" }) else { return }
+        MainActor.assumeIsolated { MainWindow.show(tab: .widgets) }
+    }
+
+    // Keep the app alive (Quick Ask hotkey, widget clicks) after the companion window is closed.
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
         return false
     }

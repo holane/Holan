@@ -228,6 +228,22 @@ private func onDeviceUnavailableReason() -> String? {
     return "This system needs macOS 26 or iOS 26 (with Apple Intelligence) for Holan."
 }
 
+/// A stable code for the model's state, read by the popup: `notReady` means
+/// Apple Intelligence is on but the model is loading or downloading, so it
+/// will come back by itself and the popup keeps checking.
+private func onDeviceStateCode() -> String {
+    if #available(macOS 26.0, iOS 26.0, *) {
+        switch SystemLanguageModel.default.availability {
+        case .available: return "available"
+        case .unavailable(.deviceNotEligible): return "notEligible"
+        case .unavailable(.appleIntelligenceNotEnabled): return "notEnabled"
+        case .unavailable(.modelNotReady): return "notReady"
+        case .unavailable: return "unavailable"
+        }
+    }
+    return "unsupported"
+}
+
 @available(macOS 26.0, iOS 26.0, *)
 private enum OnDeviceGenerator {
     /// Runs a single (non-streaming) generation and returns a JSON-friendly payload.
@@ -238,7 +254,9 @@ private enum OnDeviceGenerator {
         history: [[String: Any]]
     ) async -> [String: Any] {
         let model = SystemLanguageModel.default
-        guard model.isAvailable else {
+        // The system unloads the model when it's idle and reports it "not
+        // ready" while loading it back: wait a moment rather than failing.
+        guard await waitUntilAvailable(model) else {
             return ["ok": false, "error": "unavailable", "reason": reason(for: model.availability)]
         }
 
@@ -252,15 +270,15 @@ private enum OnDeviceGenerator {
             let options = GenerationOptions(maximumResponseTokens: 800)
             let text: String
             do {
-                text = try await respondOnce(
-                    instructions: instructions, prompt: prompt,
+                text = try await respondRecovering(
+                    model: model, instructions: instructions, prompt: prompt,
                     history: history.suffix(20), options: options
                 )
             } catch LanguageModelSession.GenerationError.exceededContextWindowSize {
                 // Conversation too long for the on-device window: retry once
                 // with only the most recent turns instead of failing outright.
-                text = try await respondOnce(
-                    instructions: instructions, prompt: prompt,
+                text = try await respondRecovering(
+                    model: model, instructions: instructions, prompt: prompt,
                     history: history.suffix(6), options: options
                 )
             }
@@ -272,6 +290,55 @@ private enum OnDeviceGenerator {
             return ["ok": false, "error": "generation", "reason": friendlyMessage(for: error)]
         } catch {
             return ["ok": false, "error": error.localizedDescription]
+        }
+    }
+
+    /// How long a generation waits for a model that is loading back in.
+    private static let modelReadyTimeout: Duration = .seconds(8)
+
+    /// True once the model is available. Waits out `modelNotReady` (and only
+    /// that: a switched-off or unsupported Apple Intelligence won't change in
+    /// a few seconds).
+    private static func waitUntilAvailable(_ model: SystemLanguageModel) async -> Bool {
+        let deadline = ContinuousClock.now + modelReadyTimeout
+        while true {
+            switch model.availability {
+            case .available:
+                return true
+            case .unavailable(.modelNotReady) where ContinuousClock.now < deadline:
+                try? await Task.sleep(for: .milliseconds(500))
+            default:
+                return false
+            }
+        }
+    }
+
+    /// `respondOnce`, retried once after a transient failure: the model's
+    /// assets were unloaded mid-request, or the system rate-limited a
+    /// background process. Other errors go straight to the caller.
+    private static func respondRecovering(
+        model: SystemLanguageModel,
+        instructions: String,
+        prompt: String,
+        history: ArraySlice<[String: Any]>,
+        options: GenerationOptions
+    ) async throws -> String {
+        do {
+            return try await respondOnce(
+                instructions: instructions, prompt: prompt, history: history, options: options
+            )
+        } catch let error as LanguageModelSession.GenerationError {
+            switch error {
+            case .assetsUnavailable, .rateLimited:
+                os_log(.default, "Holan native: transient generation error, retrying: %@", String(describing: error))
+                try? await Task.sleep(for: .seconds(1))
+                guard await waitUntilAvailable(model) else { throw error }
+                return try await respondOnce(
+                    instructions: instructions, prompt: prompt, history: history, options: options
+                )
+            default:
+                throw error
+            }
         }
     }
 
@@ -536,6 +603,7 @@ class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
             "hiddenFloatingButtonHosts": s.stringArray(forKey: PrefsKey.hiddenFloatingButtonHosts) ?? [],
             "onDeviceAvailable": isOnDeviceModelAvailable(),
             "onDeviceReason": onDeviceUnavailableReason() ?? "",
+            "onDeviceState": onDeviceStateCode(),
         ]
     }
 
