@@ -47,8 +47,7 @@ struct CompanionView: View {
         VStack(spacing: 0) {
             HolanTabBar(
                 tabs: [(.setup, state.l10n(.tabSetup)), (.shortcuts, state.l10n(.tabShortcuts)), (.widgets, state.l10n(.tabWidgets))],
-                selection: $tab,
-                accent: (state.l10n(.quickAsk), showQuickAsk)
+                selection: $tab
             )
             .padding(.top, 16)
 
