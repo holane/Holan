@@ -97,7 +97,8 @@ struct HomeView: View {
         HolanTabBar(
             tabs: [(.setup, tr("Set up", "Activer")), (.features, tr("Discover", "Découvrir"))],
             selection: $tab,
-            accent: (tr("Try it", "Essayer"), { openURL(sampleArticle) })
+            accent: (tr("Try it", "Essayer"), { openURL(sampleArticle) }),
+            showsMark: sizeClass == .regular
         )
     }
 

@@ -36,7 +36,7 @@ struct NextEventView: View {
                             .lineLimit(1)
                         Text(Fmt.range(next))
                             .font(.system(size: 13, weight: .medium))
-                            .foregroundStyle(tint(Theme.green))
+                            .foregroundStyle(tint(Theme.brand))
                             .widgetAccentable()
                     }
                 }
@@ -123,7 +123,7 @@ struct MiniTimeline: View {
                         .position(x: x0 + width / 2, y: 3 + CGFloat(index % 3) * 7)
                 }
                 Circle()
-                    .fill(tint(Theme.red))
+                    .fill(tint(Theme.brand))
                     .frame(width: 6, height: 6)
                     .position(x: x(now), y: lineH / 2 + 4)
                     .widgetAccentable()
@@ -159,11 +159,11 @@ struct DateCardView: View {
 
     var body: some View {
         let next = EventsSummary(now: entry.date, events: entry.events).next
-        let cyan = Palette(mode: mode)(Theme.cyan)
+        let accent = Palette(mode: mode)(Theme.brand)
         VStack(alignment: .leading, spacing: 0) {
             Text(entry.date.formatted(.dateTime.weekday(.wide)).capitalized)
                 .font(.system(size: 22, weight: .medium))
-                .foregroundStyle(cyan)
+                .foregroundStyle(accent)
                 .widgetAccentable()
             Text(entry.date.formatted(.dateTime.day()))
                 .font(.system(size: 40, weight: .medium))
@@ -174,12 +174,12 @@ struct DateCardView: View {
 
             if let next {
                 HStack(alignment: .top, spacing: 7) {
-                    Capsule().fill(cyan).frame(width: 4)
+                    Capsule().fill(accent).frame(width: 4)
                         .widgetAccentable()
                     VStack(alignment: .leading, spacing: 0) {
                         Text(next.title.uppercased())
                             .font(.system(size: 15, weight: .semibold))
-                            .foregroundStyle(cyan)
+                            .foregroundStyle(accent)
                             .widgetAccentable()
                             .lineLimit(1)
                             .minimumScaleFactor(0.7)
@@ -192,7 +192,7 @@ struct DateCardView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 Text(Fmt.dayAndTime(next.start, now: entry.date))
                     .font(.system(size: 22, weight: .medium))
-                    .foregroundStyle(cyan)
+                    .foregroundStyle(accent)
                     .widgetAccentable()
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)

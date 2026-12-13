@@ -40,6 +40,67 @@ enum HolanPalette {
     }
 
     static let glass = Color(white: 0.1).opacity(0.58)
+
+    /// The brand terracotta of the logo's disc (`AccentColor` in the asset
+    /// catalog: #D9775A, #E3876B in dark mode).
+    static let brand = Color.accentColor
+}
+
+// MARK: - Logo
+
+/// The Holan mark drawn natively: a cursive "h" written in one pen stroke
+/// across a terracotta disc. Same paths as `images/logo/holan-logo.svg`
+/// (1024 × 1024 artboard); the stroke is near-black, or near-white in dark
+/// mode so the parts outside the disc stay visible. It is opaque: a
+/// translucent pen would show where the line crosses itself.
+struct HolanMark: View {
+    var showsDisc = true
+
+    @Environment(\.colorScheme) private var scheme
+
+    private static let frame = CGRect(x: 130, y: 180, width: 770, height: 630)
+    private static let disc = svgPath("M 806.6 512.0 C 808.0 558.3 782.5 613.0 756.6 653.2 C 730.8 693.5 692.4 731.8 651.6 753.8 C 610.8 775.7 559.4 783.5 512.0 785.0 C 464.6 786.5 409.1 784.2 367.1 762.9 C 325.1 741.7 280.8 699.3 260.0 657.5 C 239.3 615.6 241.2 559.7 242.6 512.0 C 244.0 464.3 247.0 412.4 268.2 371.2 C 289.4 330.1 329.0 290.4 369.6 265.3 C 410.2 240.3 465.4 219.5 512.0 221.0 C 558.6 222.5 609.7 248.8 649.1 274.5 C 688.5 300.2 722.2 335.9 748.5 375.5 C 774.7 415.0 805.2 465.7 806.6 512.0 Z")
+    private static let letter = svgPath("M 160 620 C 270 640 390 590 456 480 C 514 384 524 286 482 244 C 446 208 388 236 390 330 C 392 430 390 530 386 640 C 400 560 450 470 530 470 C 600 470 620 540 615 600 C 612 650 640 670 690 650 C 760 620 820 580 870 560")
+
+    var body: some View {
+        Canvas { context, size in
+            let box = Self.frame
+            let scale = min(size.width / box.width, size.height / box.height)
+            let dx = (size.width - box.width * scale) / 2 - box.minX * scale
+            let dy = (size.height - box.height * scale) / 2 - box.minY * scale
+            let transform = CGAffineTransform(a: scale, b: 0, c: 0, d: scale, tx: dx, ty: dy)
+            if showsDisc {
+                context.fill(Self.disc.applying(transform), with: .color(HolanPalette.brand))
+            }
+            // Thicker than the 1024 px icon so it stays a pen line at 20–40 pt.
+            let width = max(46 * scale, 1.6)
+            context.stroke(Self.letter.applying(transform), with: .color(scheme == .dark ? Color(white: 0.96) : Color(white: 0.09)),
+                           style: StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round))
+        }
+        .aspectRatio(Self.frame.width / Self.frame.height, contentMode: .fit)
+        .accessibilityLabel("Holan")
+    }
+
+    /// Reads the "M x y C x y x y x y … Z" subset the logo paths use.
+    private static func svgPath(_ d: String) -> Path {
+        let tokens = d.split(separator: " ")
+        var path = Path()
+        var i = 0
+        func number() -> CGFloat {
+            defer { i += 1 }
+            return CGFloat(Double(tokens[i]) ?? 0)
+        }
+        func point() -> CGPoint { CGPoint(x: number(), y: number()) }
+        while i < tokens.count {
+            switch tokens[i] {
+            case "M": i += 1; path.move(to: point())
+            case "C": i += 1; let c1 = point(), c2 = point(), end = point(); path.addCurve(to: end, control1: c1, control2: c2)
+            case "Z": i += 1; path.closeSubpath()
+            default: i += 1
+            }
+        }
+        return path
+    }
 }
 
 // MARK: - Tab bar
@@ -51,12 +112,19 @@ struct HolanTabBar<Tab: Hashable>: View {
     let tabs: [(id: Tab, title: String)]
     @Binding var selection: Tab
     var accent: (title: String, action: () -> Void)? = nil
+    /// The logo on the left of the tabs; off where the bar is short of room.
+    var showsMark = true
 
     @Environment(\.colorScheme) private var scheme
     @Namespace private var pill
 
     var body: some View {
         HStack(spacing: 4) {
+            if showsMark {
+                HolanMark()
+                    .frame(width: 44, height: 36)
+                    .padding(.trailing, 10)
+            }
             ForEach(tabs, id: \.id) { tab in
                 let active = tab.id == selection
                 Button {
@@ -85,10 +153,10 @@ struct HolanTabBar<Tab: Hashable>: View {
                 Button(action: accent.action) {
                     Text(accent.title)
                         .font(.system(size: 15, weight: .medium))
-                        .foregroundStyle(HolanPalette.primary(scheme))
+                        .foregroundStyle(.white)
                         .padding(.horizontal, 18)
                         .frame(height: 38)
-                        .background(Capsule().fill(scheme == .dark ? Color.black.opacity(0.28) : Color.black.opacity(0.06)))
+                        .background(Capsule().fill(HolanPalette.brand))
                         .contentShape(Capsule())
                 }
                 .buttonStyle(.plain)
@@ -210,9 +278,9 @@ struct HolanCornerButton: View {
                 .font(.system(size: 17, weight: .semibold))
                 .foregroundStyle(.white)
                 .frame(width: 52, height: 52)
-                .background(Circle().fill(HolanPalette.glass))
-                .background(Circle().fill(.ultraThinMaterial))
-                .overlay(Circle().strokeBorder(Color.white.opacity(0.1)))
+                .background(Circle().fill(HolanPalette.brand))
+                .overlay(Circle().strokeBorder(Color.white.opacity(0.18)))
+                .shadow(color: .black.opacity(0.2), radius: 8, y: 4)
                 .contentShape(Circle())
         }
         .buttonStyle(.plain)

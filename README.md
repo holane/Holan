@@ -67,6 +67,10 @@ Open `Holan.xcodeproj` in Xcode, pick the `Holan (macOS)` scheme and run. For th
 
 ## Logo
 
+The mark is a hand-drawn cursive "h", written in one pen stroke across a terracotta (`#D9775A`) disc on a white tile. The extension's round icon is the disc alone with the stroke, and the monochrome toolbar icon keeps only the stroke.
+
+Terracotta is also the accent everywhere: `AccentColor` in the asset catalog (`#E3876B` in dark mode), `HolanPalette.brand` in `HolanDesign.swift`, `--accent` in `popup.css`, the proofreader's Fix button and `Theme.brand` in the widgets. Inside the apps the logo is drawn by `HolanMark` (`HolanDesign.swift`), next to the tabs and in the Quick Ask header, and the extension's welcome screen inlines the same paths as SVG.
+
 The brand mark lives in `images/logo/` as SVG sources: `holan-round.svg` and `holan-round-small.svg` (round browser-extension icon, the small one for 16 and 32 px), `holan-logo.svg` (rounded tile for the launch screen), `holan-small.svg` (simplified tile for the 16 and 32 px app icon), `holan-macos.svg` (macOS icon grid with margin), `holan-ios.svg` (opaque square, iOS applies its own mask) and `toolbar-icon.svg` (monochrome, `currentColor`). Every PNG in the extension's `images/` folder and in `Shared (App)/Assets.xcassets` is rendered from these files, so edit the SVGs and re-export rather than touching the PNGs.
 
 ## Data and privacy

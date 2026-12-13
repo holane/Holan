@@ -244,15 +244,15 @@
         .to { color: #7ee2a0; font-weight: 600; }
         .why { display: block; margin-top: 2px; font-size: 11.5px; color: rgba(255,255,255,.6); }
         .fix { display: block; width: 100%; padding: 8px 10px; border: none; border-radius: 8px;
-               background: #0A84FF; color: #fff; font: 600 13px/1.2 -apple-system, system-ui, sans-serif;
+               background: #D9775A; color: #fff; font: 600 13px/1.2 -apple-system, system-ui, sans-serif;
                text-align: left; cursor: pointer; }
-        .fix:hover { background: #2a95ff; }
+        .fix:hover { background: #E3876B; }
         .actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
         .btn { padding: 5px 10px; border: none; border-radius: 7px; cursor: pointer;
                background: rgba(255,255,255,.12); color: #fff;
                font: 500 12px/1.2 -apple-system, system-ui, sans-serif; }
         .btn:hover { background: rgba(255,255,255,.2); }
-        .btn.primary { background: #0A84FF; }
+        .btn.primary { background: #D9775A; }
         .note { color: rgba(255,255,255,.75); }
     `;
 

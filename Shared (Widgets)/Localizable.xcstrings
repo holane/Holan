@@ -1,7 +1,9 @@
 {
   "sourceLanguage" : "fr",
-  "version" : "1.0",
   "strings" : {
+    "…" : {
+
+    },
     "%@H" : {
       "localizations" : {
         "en" : {
@@ -34,6 +36,9 @@
         }
       }
     },
+    "%lld." : {
+
+    },
     "%lld%%" : {
       "localizations" : {
         "en" : {
@@ -49,6 +54,9 @@
           }
         }
       }
+    },
+    "•" : {
+
     },
     "1 autre aujourd'hui" : {
       "localizations" : {
@@ -78,6 +86,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aujourd'hui"
+          }
+        }
+      }
+    },
+    "avant 100 %" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "until 100%"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "avant 100 %"
           }
         }
       }
@@ -131,6 +155,7 @@
       }
     },
     "Calendrier" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -194,6 +219,9 @@
         }
       }
     },
+    "Click, then press a key with at least one modifier (⌘ ⌥ ⌃ ⇧)." : {
+
+    },
     "Compte à rebours, frise des prochaines heures et événements restants." : {
       "localizations" : {
         "en" : {
@@ -209,6 +237,12 @@
           }
         }
       }
+    },
+    "Copié" : {
+
+    },
+    "Copier" : {
+
     },
     "Demain %@" : {
       "localizations" : {
@@ -273,6 +307,9 @@
           }
         }
       }
+    },
+    "Holan" : {
+
     },
     "Journée libre" : {
       "localizations" : {
@@ -402,6 +439,22 @@
         }
       }
     },
+    "restantes" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "remaining"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "restantes"
+          }
+        }
+      }
+    },
     "Rien d'autre aujourd'hui" : {
       "localizations" : {
         "en" : {
@@ -481,38 +534,7 @@
           }
         }
       }
-    },
-    "avant 100 %" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "until 100%"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "avant 100 %"
-          }
-        }
-      }
-    },
-    "restantes" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "remaining"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "restantes"
-          }
-        }
-      }
     }
-  }
+  },
+  "version" : "1.0"
 }

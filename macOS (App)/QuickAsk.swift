@@ -319,8 +319,8 @@ struct QuickAskView: View {
 
     private var header: some View {
         HStack(spacing: 8) {
-            Image(systemName: "sparkles")
-                .foregroundStyle(.tint)
+            HolanMark()
+                .frame(width: 26, height: 21)
             Text(state.l10n(.quickAsk))
                 .font(.headline)
             Spacer()

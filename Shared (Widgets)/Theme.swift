@@ -11,6 +11,8 @@ enum Theme {
     static let red = Color(red: 0.93, green: 0.16, blue: 0.33)
     static let yellow = Color(red: 0.98, green: 0.80, blue: 0.16)
     static let purple = Color(red: 0.62, green: 0.25, blue: 0.95)
+    /// Terre cuite de la marque (#E3876B, la teinte du mode sombre de l'app).
+    static let brand = Color(red: 0.89, green: 0.53, blue: 0.42)
     static let secondary = Color.white.opacity(0.55)
     static let track = Color.white.opacity(0.18)
 }
