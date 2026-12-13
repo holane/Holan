@@ -46,12 +46,28 @@ struct BatteryProvider: TimelineProvider {
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<BatteryEntry>) -> Void) {
-        completion(Timeline(entries: [current()], policy: .after(.now.addingTimeInterval(15 * 60))))
+        let now = Date()
+        let reading = Battery.read()
+        let name = deviceName()
+        // Une entrée par minute pendant une heure prolonge l'estimation de macOS : le
+        // temps restant et le niveau avancent sans consommer le quota de rafraîchissements.
+        // La batterie est relue après 15 min, ou plus tôt si l'app Holan voit un écart.
+        let entries = (0..<60).compactMap { minute in
+            reading.projected(after: minute).map {
+                BatteryEntry(date: now.addingTimeInterval(Double(minute) * 60), battery: $0,
+                             deviceName: name, readAt: now)
+            }
+        }
+        completion(Timeline(entries: entries, policy: .after(now.addingTimeInterval(15 * 60))))
     }
 
     private func current() -> BatteryEntry {
+        BatteryEntry(date: .now, battery: Battery.read(), deviceName: deviceName())
+    }
+
+    private func deviceName() -> String {
         let name = SharedStore.load().deviceName
-        return BatteryEntry(date: .now, battery: Battery.read(), deviceName: name.isEmpty ? "Mac" : name)
+        return name.isEmpty ? "Mac" : name
     }
 }
 

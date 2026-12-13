@@ -221,7 +221,7 @@ struct BatteryCardView: View {
 
             VStack(alignment: .leading, spacing: 1) {
                 Caption("Mis à jour")
-                Text(Fmt.time(entry.date))
+                Text(Fmt.time(entry.readAt))
                     .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(Theme.secondary)
                 Text(entry.deviceName)

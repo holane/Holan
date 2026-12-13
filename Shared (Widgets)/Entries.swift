@@ -11,6 +11,15 @@ struct BatteryEntry: TimelineEntry {
     let date: Date
     let battery: BatterySnapshot
     let deviceName: String
+    /// Heure de la mesure. Les entrées suivantes de la timeline en sont des projections.
+    let readAt: Date
+
+    init(date: Date, battery: BatterySnapshot, deviceName: String, readAt: Date? = nil) {
+        self.date = date
+        self.battery = battery
+        self.deviceName = deviceName
+        self.readAt = readAt ?? date
+    }
 }
 
 // MARK: - Données d'exemple (galerie de widgets, aperçus)

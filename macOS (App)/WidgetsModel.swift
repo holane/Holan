@@ -27,8 +27,9 @@ final class WidgetsModel {
     @ObservationIgnored private var timer: Timer?
     @ObservationIgnored private var powerSource: CFRunLoopSource?
     @ObservationIgnored private var lastCalendarRefresh = Date.distantPast
-    /// Battery state the widget was last reloaded with.
+    /// Battery state the widget was last reloaded with, and when.
     @ObservationIgnored private var batteryShownInWidget: BatterySnapshot
+    @ObservationIgnored private var batteryReloadedAt = Date()
 
     init() {
         data = SharedStore.load()
@@ -86,12 +87,16 @@ final class WidgetsModel {
         let b = Battery.read()
         guard b != battery else { return }
         battery = b
-        // WidgetKit's reload budget is limited: reload only for a visible
-        // change. The time left refreshes on its own every 15 minutes.
-        if b.differsNoticeably(from: batteryShownInWidget) {
-            batteryShownInWidget = b
-            WidgetCenter.shared.reloadTimelines(ofKind: WidgetKind.battery)
-        }
+        // The widget extends its last reading minute by minute: compare with
+        // what it shows now, not with that reading.
+        let elapsed = Int(Date.now.timeIntervalSince(batteryReloadedAt) / 60)
+        let shown = batteryShownInWidget.projected(after: elapsed) ?? batteryShownInWidget
+        // WidgetKit's reload budget is limited: a change of state reloads at
+        // once, a drift from the estimate at most every 5 minutes.
+        guard b.changesState(from: shown) || (elapsed >= 5 && b.drifts(from: shown)) else { return }
+        batteryShownInWidget = b
+        batteryReloadedAt = .now
+        WidgetCenter.shared.reloadTimelines(ofKind: WidgetKind.battery)
     }
 
     // MARK: Calendar

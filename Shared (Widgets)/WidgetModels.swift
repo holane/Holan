@@ -42,15 +42,35 @@ struct BatterySnapshot: Codable, Hashable {
     /// Seuils où la pastille change de couleur (rouge, jaune, vert).
     private var colorBand: Int { level <= 10 ? 0 : (level <= 20 ? 1 : 2) }
 
-    /// Vrai si le widget afficherait quelque chose de nettement différent : branchement,
-    /// charge, apparition de l'estimation, changement de couleur ou écart d'au moins 3 %.
-    func differsNoticeably(from old: BatterySnapshot) -> Bool {
+    /// L'état attendu `minutes` après cette mesure, en prolongeant l'estimation de macOS
+    /// au même rythme : le niveau file vers 0 % (ou 100 % en charge) et le temps restant
+    /// diminue. Nil une fois l'estimation épuisée, ou sans estimation (sauf à 0 minute).
+    func projected(after minutes: Int) -> BatterySnapshot? {
+        guard minutes > 0 else { return self }
+        guard hasBattery, let remaining = minutesRemaining, minutes < remaining else { return nil }
+        var next = self
+        next.minutesRemaining = remaining - minutes
+        let progress = Double(minutes) / Double(remaining)
+        let target = isCharging ? 100 : 0
+        next.level = Int((Double(level) + Double(target - level) * progress).rounded())
+        return next
+    }
+
+    /// Changement que le widget doit montrer tout de suite : branchement, charge,
+    /// apparition ou disparition de l'estimation, changement de couleur.
+    func changesState(from old: BatterySnapshot) -> Bool {
         hasBattery != old.hasBattery
             || isCharging != old.isCharging
             || isPluggedIn != old.isPluggedIn
             || (minutesRemaining == nil) != (old.minutesRemaining == nil)
             || colorBand != old.colorBand
-            || abs(level - old.level) >= 3
+    }
+
+    /// Écart avec ce qu'affiche le widget : au moins 2 % ou un quart d'heure d'autonomie.
+    func drifts(from old: BatterySnapshot) -> Bool {
+        if abs(level - old.level) >= 2 { return true }
+        if let m = minutesRemaining, let o = old.minutesRemaining, abs(m - o) >= 15 { return true }
+        return false
     }
 }
 
