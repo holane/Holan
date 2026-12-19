@@ -1,5 +1,5 @@
 // ══════════════════════════════════════════════════════════
-//  Holan — live proofreading in page text fields
+//  Holane — live proofreading in page text fields
 //
 //  While the user types in a textarea, a text input or a contenteditable
 //  area, the field's text is sent (after a short pause) to the background,
@@ -39,7 +39,7 @@
             checking: 'Checking…', noIssues: 'No mistakes found',
             failed: 'Could not check this text', disableSite: 'Turn off on this site',
             count: n => (n === 1 ? '1 correction' : `${n} corrections`),
-            badgeTitle: 'Holan proofreading',
+            badgeTitle: 'Holane proofreading',
         },
         fr: {
             spelling: 'Orthographe', grammar: 'Grammaire', punctuation: 'Ponctuation',
@@ -47,7 +47,7 @@
             checking: 'Analyse…', noIssues: 'Aucune faute détectée',
             failed: "Impossible d'analyser ce texte", disableSite: 'Désactiver sur ce site',
             count: n => (n === 1 ? '1 correction' : `${n} corrections`),
-            badgeTitle: 'Correction Holan',
+            badgeTitle: 'Correction Holane',
         },
     };
 

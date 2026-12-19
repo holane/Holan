@@ -1,4 +1,4 @@
-// Holan content script — provides lightweight page context to the popup.
+// Holane content script — provides lightweight page context to the popup.
 
 const api = (typeof browser !== 'undefined') ? browser
           : (typeof chrome !== 'undefined') ? chrome
@@ -63,7 +63,7 @@ async function handleRewrite(message) {
     toast.remove();
 
     if (!res?.ok || !res.text) {
-        holanToast('Holan: ' + (res?.error || uiText('failed')));
+        holanToast('Holane: ' + (res?.error || uiText('failed')));
         return { ok: false };
     }
 
@@ -119,12 +119,12 @@ function replaceFieldText(field, text, selectionOnly) {
 function uiText(key) {
     const fr = (document.documentElement.lang || navigator.language || '').toLowerCase().startsWith('fr');
     const texts = {
-        working:    fr ? 'Holan rédige…' : 'Holan is writing…',
+        working:    fr ? 'Holane rédige…' : 'Holane is writing…',
         done:       fr ? 'Texte remplacé — ⌘Z pour annuler' : 'Text replaced — ⌘Z to undo',
         failed:     fr ? 'échec de la génération' : 'generation failed',
-        noField:    fr ? 'Holan : place le curseur dans un champ texte' : 'Holan: put the cursor in a text field',
-        emptyField: fr ? 'Holan : le champ est vide' : 'Holan: the field is empty',
-        translate:   fr ? 'Traduire avec Holan' : 'Translate with Holan',
+        noField:    fr ? 'Holane : place le curseur dans un champ texte' : 'Holane: put the cursor in a text field',
+        emptyField: fr ? 'Holane : le champ est vide' : 'Holane: the field is empty',
+        translate:   fr ? 'Traduire avec Holane' : 'Translate with Holane',
         translating: fr ? 'Traduction…' : 'Translating…',
         copy:        fr ? 'Copier' : 'Copy',
     };
@@ -133,7 +133,7 @@ function uiText(key) {
 
 // ── Inline selection translation ───────────────────────────
 //  Selecting text on a page shows a small "⇄" button near the selection;
-//  clicking it translates in place (bubble overlay) into the user's Holan
+//  clicking it translates in place (bubble overlay) into the user's Holane
 //  language. Can be turned off in the popup settings
 //  (storage.local key `holan.inlineTranslate`).
 
@@ -209,7 +209,7 @@ async function translateSelection(text, rect) {
         res = await api.runtime.sendMessage({ type: 'translateText', text });
     } catch (_) {}
     if (!res?.ok || !res.text) {
-        showTranslateBubble('Holan: ' + (res?.error || uiText('failed')), rect, {});
+        showTranslateBubble('Holane: ' + (res?.error || uiText('failed')), rect, {});
         return;
     }
     showTranslateBubble(res.text, rect, { copyable: true });

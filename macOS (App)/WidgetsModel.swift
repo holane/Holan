@@ -2,7 +2,7 @@
 //  WidgetsModel.swift
 //  macOS (App)
 //
-//  Keeps the desktop widgets (macOS (Widgets)) fed while Holan runs: caches
+//  Keeps the desktop widgets (macOS (Widgets)) fed while Holane runs: caches
 //  calendar events in the App Group for the widget extension, watches the
 //  battery, and reloads only the widgets whose content changed.
 //

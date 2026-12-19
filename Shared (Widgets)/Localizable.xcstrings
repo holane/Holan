@@ -308,7 +308,7 @@
         }
       }
     },
-    "Holan" : {
+    "Holane" : {
 
     },
     "Journée libre" : {
@@ -391,18 +391,18 @@
         }
       }
     },
-    "Ouvrez Holan pour autoriser le calendrier" : {
+    "Ouvrez Holane pour autoriser le calendrier" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open Holan to allow calendar access"
+            "value" : "Open Holane to allow calendar access"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvrez Holan pour autoriser le calendrier"
+            "value" : "Ouvrez Holane pour autoriser le calendrier"
           }
         }
       }

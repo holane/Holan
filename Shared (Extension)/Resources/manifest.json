@@ -43,14 +43,14 @@
                 "default": "Alt+Shift+H",
                 "mac": "MacCtrl+Shift+H"
             },
-            "description": "Open Holan"
+            "description": "Open Holane"
         },
         "summarize-page": {
             "suggested_key": {
                 "default": "Alt+Shift+S",
                 "mac": "MacCtrl+Shift+S"
             },
-            "description": "Summarize the current page with Holan"
+            "description": "Summarize the current page with Holane"
         }
     },
 

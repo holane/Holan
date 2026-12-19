@@ -1,5 +1,5 @@
 // ══════════════════════════════════════════════════════════
-//  Holan — background streaming engine
+//  Holane — background streaming engine
 //
 //  Lives outside the panel so generation keeps running even when
 //  the user switches tabs / closes the panel. Broadcasts chunks to
@@ -55,7 +55,7 @@ async function sendNative(message) {
       const res = await api.runtime.sendNativeMessage(SAFARI_APP_ID, message);
       if (res !== undefined && res !== null) return res;
     } catch (err) {
-      console.warn(`[Holan] native bridge failed (attempt ${attempt + 1})`, err);
+      console.warn(`[Holane] native bridge failed (attempt ${attempt + 1})`, err);
     }
     const slowFailure = message?.type === 'generate' && Date.now() - startedAt > NATIVE_FAST_FAILURE_MS;
     if (attempt >= delays.length || slowFailure) return null;
@@ -69,7 +69,7 @@ async function localGet(key) {
     const result = await api.storage.local.get(key);
     return result?.[key];
   } catch (err) {
-    console.warn('[Holan] local storage read failed', err);
+    console.warn('[Holane] local storage read failed', err);
     return undefined;
   }
 }
@@ -79,7 +79,7 @@ async function localSet(key, value) {
   try {
     await api.storage.local.set({ [key]: value });
   } catch (err) {
-    console.warn('[Holan] local storage write failed', err);
+    console.warn('[Holane] local storage write failed', err);
   }
 }
 
@@ -107,18 +107,18 @@ async function persistAssistantText(task, finalText, options = {}) {
       localSet(LOCAL_CONVERSATIONS_KEY, conversations),
     ]);
   } catch (err) {
-    console.warn('[Holan] persistAssistantText failed', err);
+    console.warn('[Holane] persistAssistantText failed', err);
   }
 }
 
 const NOTIFICATION_TITLES = {
   ready: {
-    en: 'Holan — Response ready', fr: 'Holan — Réponse prête',
-    es: 'Holan — Respuesta lista', de: 'Holan — Antwort bereit',
+    en: 'Holane — Response ready', fr: 'Holane — Réponse prête',
+    es: 'Holane — Respuesta lista', de: 'Holane — Antwort bereit',
   },
   error: {
-    en: 'Holan — Error', fr: 'Holan — Erreur',
-    es: 'Holan — Error', de: 'Holan — Fehler',
+    en: 'Holane — Error', fr: 'Holane — Erreur',
+    es: 'Holane — Error', de: 'Holane — Fehler',
   },
 };
 
@@ -385,7 +385,7 @@ const CUSTOM_MENU_PREFIX = 'holan-custom-';
 
 
 /**
- * Reveal Holan (the toolbar popup), optionally with a pending quick action
+ * Reveal Holane (the toolbar popup), optionally with a pending quick action
  * queued for the UI. Opening needs a user gesture that does not survive an
  * await, so this must stay in the synchronous stretch of a menu-click /
  * command handler — hence starting the open call before awaiting the
@@ -407,11 +407,11 @@ async function openHolanInterface(pendingAction) {
       return { ok: true, mode: 'popup' };
     }
   } catch (err) {
-    console.warn('[Holan] action.openPopup failed', err);
+    console.warn('[Holane] action.openPopup failed', err);
   }
 
   await pending;
-  return { ok: false, error: 'Unable to open Holan from this browser context.' };
+  return { ok: false, error: 'Unable to open Holane from this browser context.' };
 }
 
 // ── Context menus ──────────────────────────────────────────
@@ -421,20 +421,20 @@ async function openHolanInterface(pendingAction) {
 
 const MENU_LABELS = {
   explainSelection: {
-    en: 'Explain selection with Holan', fr: 'Expliquer la sélection avec Holan',
-    es: 'Explicar la selección con Holan', de: 'Auswahl mit Holan erklären',
+    en: 'Explain selection with Holane', fr: 'Expliquer la sélection avec Holane',
+    es: 'Explicar la selección con Holane', de: 'Auswahl mit Holane erklären',
   },
   translateSelection: {
-    en: 'Translate selection with Holan', fr: 'Traduire la sélection avec Holan',
-    es: 'Traducir la selección con Holan', de: 'Auswahl mit Holan übersetzen',
+    en: 'Translate selection with Holane', fr: 'Traduire la sélection avec Holane',
+    es: 'Traducir la selección con Holane', de: 'Auswahl mit Holane übersetzen',
   },
   summary: {
-    en: 'Summarize page with Holan', fr: 'Résumer la page avec Holan',
-    es: 'Resumir la página con Holan', de: 'Seite mit Holan zusammenfassen',
+    en: 'Summarize page with Holane', fr: 'Résumer la page avec Holane',
+    es: 'Resumir la página con Holane', de: 'Seite mit Holane zusammenfassen',
   },
   analyze: {
-    en: 'Analyze page with Holan', fr: 'Analyser la page avec Holan',
-    es: 'Analizar la página con Holan', de: 'Seite mit Holan analysieren',
+    en: 'Analyze page with Holane', fr: 'Analyser la page avec Holane',
+    es: 'Analizar la página con Holane', de: 'Seite mit Holane analysieren',
   },
 };
 
@@ -454,12 +454,12 @@ const REWRITE_MENU_ITEMS = [
 
 const REWRITE_LABELS = {
   improve: {
-    en: 'Improve writing with Holan', fr: 'Améliorer le texte avec Holan',
-    es: 'Mejorar el texto con Holan', de: 'Text mit Holan verbessern',
+    en: 'Improve writing with Holane', fr: 'Améliorer le texte avec Holane',
+    es: 'Mejorar el texto con Holane', de: 'Text mit Holane verbessern',
   },
   fix: {
-    en: 'Fix spelling & grammar with Holan', fr: "Corriger l'orthographe avec Holan",
-    es: 'Corregir ortografía con Holan', de: 'Rechtschreibung mit Holan korrigieren',
+    en: 'Fix spelling & grammar with Holane', fr: "Corriger l'orthographe avec Holane",
+    es: 'Corregir ortografía con Holane', de: 'Rechtschreibung mit Holane korrigieren',
   },
 };
 
@@ -486,10 +486,10 @@ function createMenuItem(menus, props) {
   try {
     menus.create(props, () => {
       const err = api?.runtime?.lastError || null;
-      if (err) console.warn('[Holan] contextMenus.create failed', props.id, err.message);
+      if (err) console.warn('[Holane] contextMenus.create failed', props.id, err.message);
     });
   } catch (err) {
-    console.warn('[Holan] contextMenus.create threw', props.id, err);
+    console.warn('[Holane] contextMenus.create threw', props.id, err);
   }
 }
 
@@ -519,7 +519,7 @@ async function doRebuildContextMenus() {
     if (!action?.id || !action?.label || !action?.prompt) continue;
     createMenuItem(menus, {
       id: `${CUSTOM_MENU_PREFIX}${action.id}`,
-      title: `${action.label} — Holan`,
+      title: `${action.label} — Holane`,
       contexts: ['selection', 'page'],
     });
   }
@@ -533,7 +533,7 @@ let menuRebuildQueue = Promise.resolve();
 function rebuildContextMenus() {
   menuRebuildQueue = menuRebuildQueue
     .then(doRebuildContextMenus)
-    .catch(err => { console.warn('[Holan] rebuildContextMenus failed', err); });
+    .catch(err => { console.warn('[Holane] rebuildContextMenus failed', err); });
   return menuRebuildQueue;
 }
 
@@ -803,7 +803,7 @@ api?.runtime?.onMessage?.addListener((msg, sender, sendResponse) => {
 });
 
 // ── Keyboard commands ──────────────────────────────────────
-//  "Open Holan" is the manifest's `_execute_action`, which Safari handles
+//  "Open Holane" is the manifest's `_execute_action`, which Safari handles
 //  itself and never routes through onCommand. `summarize-page` queues a
 //  pending action and opens the popup straight onto the running request.
 //  Opening is gated on the shortcut's user gesture, which does not survive an

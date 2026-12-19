@@ -63,8 +63,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		1521E9DC2FB26D9F00B46D2A /* Holan.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Holan.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		1521E9EE2FB26D9F00B46D2A /* Holan.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Holan.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1521E9DC2FB26D9F00B46D2A /* Holane.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Holane.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1521E9EE2FB26D9F00B46D2A /* Holane.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Holane.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		1521E9F92FB26D9F00B46D2A /* Holan Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Holan Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
 		1521EA032FB26D9F00B46D2A /* Holan Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Holan Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
 		63ED1FB83021331D00020A4C /* Holan (macOS).entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Holan (macOS).entitlements"; sourceTree = "<group>"; };
@@ -291,8 +291,8 @@
 		1521E9DD2FB26D9F00B46D2A /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				1521E9DC2FB26D9F00B46D2A /* Holan.app */,
-				1521E9EE2FB26D9F00B46D2A /* Holan.app */,
+				1521E9DC2FB26D9F00B46D2A /* Holane.app */,
+				1521E9EE2FB26D9F00B46D2A /* Holane.app */,
 				1521E9F92FB26D9F00B46D2A /* Holan Extension.appex */,
 				1521EA032FB26D9F00B46D2A /* Holan Extension.appex */,
 				7A1D0E022FC0000000B46D2A /* Holan Widgets.appex */,
@@ -322,7 +322,7 @@
 			);
 			name = "Holan (iOS)";
 			productName = "Holan (iOS)";
-			productReference = 1521E9DC2FB26D9F00B46D2A /* Holan.app */;
+			productReference = 1521E9DC2FB26D9F00B46D2A /* Holane.app */;
 			productType = "com.apple.product-type.application";
 		};
 		1521E9ED2FB26D9F00B46D2A /* Holan (macOS) */ = {
@@ -346,7 +346,7 @@
 			);
 			name = "Holan (macOS)";
 			productName = "Holan (macOS)";
-			productReference = 1521E9EE2FB26D9F00B46D2A /* Holan.app */;
+			productReference = 1521E9EE2FB26D9F00B46D2A /* Holane.app */;
 			productType = "com.apple.product-type.application";
 		};
 		1521E9F82FB26D9F00B46D2A /* Holan Extension (iOS) */ = {
@@ -564,7 +564,7 @@
 				DEVELOPMENT_TEAM = 72752A89BC;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "iOS (Extension)/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Holan Extension";
+				INFOPLIST_KEY_CFBundleDisplayName = "Holane Extension";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -599,7 +599,7 @@
 				DEVELOPMENT_TEAM = 72752A89BC;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "iOS (Extension)/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Holan Extension";
+				INFOPLIST_KEY_CFBundleDisplayName = "Holane Extension";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -637,7 +637,7 @@
 				DEVELOPMENT_TEAM = 72752A89BC;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "iOS (App)/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = Holan;
+				INFOPLIST_KEY_CFBundleDisplayName = Holane;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -655,7 +655,7 @@
 					WebKit,
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.davidamz.Holan;
-				PRODUCT_NAME = Holan;
+				PRODUCT_NAME = Holane;
 				SDKROOT = iphoneos;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -678,7 +678,7 @@
 				DEVELOPMENT_TEAM = 72752A89BC;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "iOS (App)/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = Holan;
+				INFOPLIST_KEY_CFBundleDisplayName = Holane;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -696,7 +696,7 @@
 					WebKit,
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.davidamz.Holan;
-				PRODUCT_NAME = Holan;
+				PRODUCT_NAME = Holane;
 				SDKROOT = iphoneos;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -723,7 +723,7 @@
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "macOS (Extension)/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Holan Extension";
+				INFOPLIST_KEY_CFBundleDisplayName = "Holane Extension";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -762,7 +762,7 @@
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "macOS (Extension)/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Holan Extension";
+				INFOPLIST_KEY_CFBundleDisplayName = "Holane Extension";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -804,8 +804,8 @@
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "macOS (App)/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = Holan;
-				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Holan shows your upcoming events in its desktop widgets.";
+				INFOPLIST_KEY_CFBundleDisplayName = Holane;
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Holane shows your upcoming events in its desktop widgets.";
 				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -820,7 +820,7 @@
 					WebKit,
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.davidamz.Holan;
-				PRODUCT_NAME = Holan;
+				PRODUCT_NAME = Holane;
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = macosx;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -848,8 +848,8 @@
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "macOS (App)/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = Holan;
-				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Holan shows your upcoming events in its desktop widgets.";
+				INFOPLIST_KEY_CFBundleDisplayName = Holane;
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Holane shows your upcoming events in its desktop widgets.";
 				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -864,7 +864,7 @@
 					WebKit,
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.davidamz.Holan;
-				PRODUCT_NAME = Holan;
+				PRODUCT_NAME = Holane;
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = macosx;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -1008,8 +1008,8 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "macOS (Widgets)/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = Holan;
-				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Holan shows your upcoming events in its desktop widgets.";
+				INFOPLIST_KEY_CFBundleDisplayName = Holane;
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Holane shows your upcoming events in its desktop widgets.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -1043,8 +1043,8 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "macOS (Widgets)/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = Holan;
-				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Holan shows your upcoming events in its desktop widgets.";
+				INFOPLIST_KEY_CFBundleDisplayName = Holane;
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Holane shows your upcoming events in its desktop widgets.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

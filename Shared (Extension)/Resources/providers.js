@@ -1,5 +1,5 @@
 // ══════════════════════════════════════════════════════════
-//  Holan — model providers
+//  Holane — model providers
 //
 //  The catalog the settings and the model picker show, the stored model
 //  settings (provider, model per provider, API keys), and one streaming
@@ -171,7 +171,7 @@ async function providerHttpError(provider, response) {
         detail = body?.error?.message || body?.message || body?.detail?.[0]?.msg || body?.detail || '';
     } catch (_) {}
     if (response.status === 401 || response.status === 403) {
-        return new ProviderError(`${provider.label} rejected the API key. Check it in Holan's settings.`);
+        return new ProviderError(`${provider.label} rejected the API key. Check it in Holane's settings.`);
     }
     if (response.status === 404) {
         return new ProviderError(`${provider.label} doesn't offer this model to your key. Pick another model in the settings.`);
@@ -327,7 +327,7 @@ async function streamMistral({ provider, model, key, system, turns, maxTokens, s
 async function streamCloudReply({ settings, system, prompt, history, maxTokens, quick, signal, onText }) {
     const { provider, model, key } = activeModel(settings);
     if (!provider.cloud) throw new ProviderError('Apple Intelligence runs on-device, not through a cloud API.');
-    if (!key) throw new ProviderError(`Add your ${provider.label} API key in Holan's settings.`);
+    if (!key) throw new ProviderError(`Add your ${provider.label} API key in Holane's settings.`);
     const turns = alternatingTurns(history, prompt);
     const args = { provider, model: model.id, key, system, turns, maxTokens, quick, signal, onText };
     const stream = { google: streamGoogle, mistral: streamMistral, anthropic: streamAnthropic }[provider.id];

@@ -3,7 +3,7 @@
 //  macOS (App)
 //
 //  On-device LLM client backed by Apple's Foundation Models framework.
-//  The only generation path in Holan: the system language model, macOS 26+.
+//  The only generation path in Holane: the system language model, macOS 26+.
 //
 
 import Foundation
@@ -43,7 +43,7 @@ enum FoundationModelService {
         case .unavailable(.deviceNotEligible):
             return "This device doesn't support Apple Intelligence."
         case .unavailable(.appleIntelligenceNotEnabled):
-            return "Turn on Apple Intelligence in System Settings to use Holan."
+            return "Turn on Apple Intelligence in System Settings to use Holane."
         case .unavailable(.modelNotReady):
             return "The on-device model is still downloading or preparing. Try again shortly."
         case .unavailable:
@@ -123,9 +123,9 @@ enum FoundationModelService {
     private static func instructions(for language: AppLanguage) -> String {
         let langName = L10n.languageDisplayName(for: language)
         return """
-        You are Holan, a helpful AI assistant for macOS. Answer the user's request directly and concisely. \
+        You are Holane, a helpful AI assistant for macOS. Answer the user's request directly and concisely. \
         Do not introduce yourself, state your name, or mention who created or developed you unless \
-        the user explicitly asks, and never begin a reply with phrases like "I am Holan" or "As an AI". \
+        the user explicitly asks, and never begin a reply with phrases like "I am Holane" or "As an AI". \
         You MUST always respond in \(langName) regardless of the input language. \
         Use Markdown when helpful, but write in natural prose: never format your entire answer as \
         JSON or wrap it in a code block unless the user explicitly asks for that format. \

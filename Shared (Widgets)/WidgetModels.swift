@@ -1,6 +1,6 @@
 import Foundation
 
-/// Groupe d'apps partagé par l'app Holan, l'extension Safari et l'extension de widgets.
+/// Groupe d'apps partagé par l'app Holane, l'extension Safari et l'extension de widgets.
 enum AppGroup {
     static let id = "group.com.davidamz.Holan"
 

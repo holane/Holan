@@ -51,7 +51,7 @@ struct BatteryProvider: TimelineProvider {
         let name = deviceName()
         // Une entrée par minute pendant une heure prolonge l'estimation de macOS : le
         // temps restant et le niveau avancent sans consommer le quota de rafraîchissements.
-        // La batterie est relue après 15 min, ou plus tôt si l'app Holan voit un écart.
+        // La batterie est relue après 15 min, ou plus tôt si l'app Holane voit un écart.
         let entries = (0..<60).compactMap { minute in
             reading.projected(after: minute).map {
                 BatteryEntry(date: now.addingTimeInterval(Double(minute) * 60), battery: $0,
@@ -74,7 +74,7 @@ struct BatteryProvider: TimelineProvider {
 // MARK: - Widgets
 
 enum WidgetLink {
-    /// Un clic sur un widget ouvre Holan sur l'onglet Widgets.
+    /// Un clic sur un widget ouvre Holane sur l'onglet Widgets.
     static let openApp = URL(string: "holan://widgets")!
 }
 

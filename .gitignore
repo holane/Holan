@@ -5,10 +5,3 @@
 xcuserdata/
 DerivedData/
 build/
-dist/
-
-# Packaged browser extensions and their signing keys — never commit these
-*.crx
-*.pem
-*.xpi
-*.zip

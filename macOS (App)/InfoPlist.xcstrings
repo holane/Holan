@@ -8,7 +8,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Holan"
+            "value" : "Holane"
           }
         }
       }
@@ -20,7 +20,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Holan"
+            "value" : "Holane"
           }
         }
       }
@@ -32,13 +32,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Holan shows your upcoming events in its desktop widgets."
+            "value" : "Holane shows your upcoming events in its desktop widgets."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Holan affiche tes prochains événements dans ses widgets de bureau."
+            "value" : "Holane affiche tes prochains événements dans ses widgets de bureau."
           }
         }
       }

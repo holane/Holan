@@ -2,7 +2,7 @@
 //  Models.swift
 //  macOS (App)
 //
-//  Preferences and shared state for the Holan companion app.
+//  Preferences and shared state for the Holane companion app.
 //
 
 import Foundation
@@ -77,7 +77,7 @@ final class AppState {
     var revealAppleIntelligence: Bool = false
 
     /// Tab the companion window should switch to next time it shows, set
-    /// when a desktop widget opens Holan.
+    /// when a desktop widget opens Holane.
     var requestedTab: CompanionTab?
 
     var language: AppLanguage {

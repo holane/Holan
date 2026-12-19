@@ -16,7 +16,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "1521E9ED2FB26D9F00B46D2A"
-               BuildableName = "Holan.app"
+               BuildableName = "Holane.app"
                ReferencedContainer = "container:Holan.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
@@ -45,7 +45,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "1521E9ED2FB26D9F00B46D2A"
-            BuildableName = "Holan.app"
+            BuildableName = "Holane.app"
             ReferencedContainer = "container:Holan.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
@@ -61,7 +61,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "1521E9ED2FB26D9F00B46D2A"
-            BuildableName = "Holan.app"
+            BuildableName = "Holane.app"
             ReferencedContainer = "container:Holan.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>

@@ -4,7 +4,7 @@
 //
 //  The companion window. Two tabs, each a list on the left and a picture
 //  card on the right (HolanDesign.swift):
-//   • Setup — the four things Holan needs: the Safari extension switched on,
+//   • Setup — the four things Holane needs: the Safari extension switched on,
 //     Apple Intelligence, the Quick Ask shortcut, language and theme. Each
 //     row says whether it's done; the card's ↗ button goes straight to the
 //     place that fixes it.
@@ -132,7 +132,7 @@ struct CompanionView: View {
             ) {
                 HolanGlassSheet {
                     Text(s.sub)
-                        .font(.system(size: 22, weight: .semibold, design: .rounded))
+                        .font(.system(size: 22, weight: .semibold))
                     Text(s.body)
                         .font(.system(size: 13.5))
                         .foregroundStyle(.secondary)

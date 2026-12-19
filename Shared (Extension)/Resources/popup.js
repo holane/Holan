@@ -1,5 +1,5 @@
 // ══════════════════════════════════════════════════════════
-//  Holan — popup chat (Dia-inspired)
+//  Holane — popup chat (Dia-inspired)
 //
 //  The Safari toolbar popup (manifest `action.default_popup`).
 // ══════════════════════════════════════════════════════════
@@ -67,13 +67,13 @@ const LANGUAGES = [
 ];
 
 const I18N = {
-    en: { placeholder: 'Ask Holan…', askPage: 'Ask a question about this page…', askAnother: 'Ask another question…',
-          emptyTitle: 'Ask with the full picture', emptySub: 'Before you chat, Holan can gather every related tab you have open, so it has all the context.',
+    en: { placeholder: 'Ask Holane…', askPage: 'Ask a question about this page…', askAnother: 'Ask another question…',
+          emptyTitle: 'Ask with the full picture', emptySub: 'Before you chat, Holane can gather every related tab you have open, so it has all the context.',
           gatherContext: 'Gather full context for me', gatheringContext: 'Gathering context…', skipContext: 'No thanks, ask about this page only',
           sourcesCount: '{n} sources', sourceCount: '1 source', captureLabel: 'Capture',
           readingAttachments: 'Reading {n} attachments', readingAttachment: 'Reading 1 attachment', readingSources: 'Reading {n} sources',
           tryAsking: 'Try asking:', seeAll: 'See all', showLess: 'Show less',
-          contextFallback: 'Some extra context: you have {n} related tabs open, including {list}. Holan reads all of them before answering, so you can ask across every source at once.',
+          contextFallback: 'Some extra context: you have {n} related tabs open, including {list}. Holane reads all of them before answering, so you can ask across every source at once.',
           contextSuggestSummary: 'Summarize what these {n} sources cover', contextSuggestCompare: 'Compare {a} and {b}', contextSuggestCommon: 'What do these sources agree and disagree on?',
           attachFiles: 'Attach files', mentionTab: 'Add a tab', addMenu: 'Add', menu: 'Menu', close: 'Close', newConversation: 'New conversation',
           send: 'Send', stop: 'Stop', stopped: 'Stopped', editMessage: 'Edit', noTabsToGather: 'No other tabs to gather in this window',
@@ -95,7 +95,7 @@ const I18N = {
           apiKeyNote: 'Stored in this browser only and sent only to {provider}. Usage is billed to your {provider} account.',
           keyMissingFor: '{provider} · API key missing', needApiKey: 'Add your {provider} API key to use this model.',
           chooseModel: 'Choose a model',
-          replyReadyTitle: 'Holan — Response ready', replyReadyIn: 'Response ready: {title}', replyInterrupted: 'The response was interrupted. Send your message again.',
+          replyReadyTitle: 'Holane — Response ready', replyReadyIn: 'Response ready: {title}', replyInterrupted: 'The response was interrupted. Send your message again.',
           screenshotTitle: 'Screenshot', screenshotDefaultPrompt: 'Analyze the attached screenshot.',
           fileDefaultPrompt: 'Analyze the attached file.',
           explainSelectionPrompt: 'Explain this selected text clearly and concisely.',
@@ -108,14 +108,14 @@ const I18N = {
           modelHint: 'Replies run on-device with Apple Intelligence. No API key needed; nothing leaves your device.',
           bridgeConnected: 'Connected', bridgeNotConnected: 'Apple Intelligence unavailable — replies are simulated',
           bridgeReconnecting: 'Reconnecting to Apple Intelligence…',
-          bridgeLost: "Lost the connection to Apple Intelligence. Holan keeps trying: send your message again in a moment.",
+          bridgeLost: "Lost the connection to Apple Intelligence. Holane keeps trying: send your message again in a moment.",
           exportData: 'Export data', importData: 'Import data',
           importedData: 'Data imported', importFailed: 'Unable to import this file',
           clearConversations: 'Clear conversations',
           clearConversationsHint: 'Removes local conversations. Archives stay available unless deleted from Archives.',
           clearConfirm: 'Clear all conversations?',
-          welcomeTitle: 'Welcome to Holan', welcomeSub: 'Pick your language and model to get started.',
-          getStarted: 'Get started', needOnDevice: 'Holan needs Apple Intelligence to reply.',
+          welcomeTitle: 'Welcome to Holane', welcomeSub: 'Pick your language and model to get started.',
+          getStarted: 'Get started', needOnDevice: 'Holane needs Apple Intelligence to reply.',
           quickActionsSection: 'Quick actions',
           quickActionsHint: 'Your actions show up in the composer’s + menu and in the right-click menu on any page.',
           quickActionLabelPlaceholder: 'Name (e.g. Fix my English)',
@@ -128,13 +128,13 @@ const I18N = {
           proofreadResetSites: 'Turn back on for {n} site(s)',
           comparePages: 'Compare pages',
           comparePagesPrompt: 'Compare the current page with the previous page: common points, differences, and which one is more relevant.' },
-    fr: { placeholder: 'Demande à Holan…', askPage: 'Une question sur cette page…', askAnother: 'Pose une autre question…',
-          emptyTitle: 'Demande avec une vue d’ensemble', emptySub: 'Avant de discuter, Holan peut rassembler tous les onglets liés que tu as ouverts, pour avoir tout le contexte.',
+    fr: { placeholder: 'Demande à Holane…', askPage: 'Une question sur cette page…', askAnother: 'Pose une autre question…',
+          emptyTitle: 'Demande avec une vue d’ensemble', emptySub: 'Avant de discuter, Holane peut rassembler tous les onglets liés que tu as ouverts, pour avoir tout le contexte.',
           gatherContext: 'Rassemble tout le contexte', gatheringContext: 'Rassemblement du contexte…', skipContext: 'Non merci, seulement cette page',
           sourcesCount: '{n} sources', sourceCount: '1 source', captureLabel: 'Capture',
           readingAttachments: 'Lecture de {n} pièces jointes', readingAttachment: 'Lecture d’une pièce jointe', readingSources: 'Lecture de {n} sources',
           tryAsking: 'Essaie de demander :', seeAll: 'Tout voir', showLess: 'Réduire',
-          contextFallback: 'Un peu de contexte : tu as {n} onglets liés ouverts, dont {list}. Holan les lit tous avant de répondre, tu peux donc poser une question sur toutes les sources à la fois.',
+          contextFallback: 'Un peu de contexte : tu as {n} onglets liés ouverts, dont {list}. Holane les lit tous avant de répondre, tu peux donc poser une question sur toutes les sources à la fois.',
           contextSuggestSummary: 'Résume ce que couvrent ces {n} sources', contextSuggestCompare: 'Compare {a} et {b}', contextSuggestCommon: 'Sur quoi ces sources sont-elles d’accord ou non ?',
           attachFiles: 'Joindre des fichiers', mentionTab: 'Ajouter un onglet', addMenu: 'Ajouter', menu: 'Menu', close: 'Fermer', newConversation: 'Nouvelle conversation',
           send: 'Envoyer', stop: 'Arrêter', stopped: 'Arrêté', editMessage: 'Modifier', noTabsToGather: 'Aucun autre onglet à rassembler dans cette fenêtre',
@@ -155,7 +155,7 @@ const I18N = {
           apiKeyNote: 'Enregistrée uniquement dans ce navigateur et envoyée uniquement à {provider}. L\'utilisation est facturée sur ton compte {provider}.',
           keyMissingFor: '{provider} · clé d\'API manquante', needApiKey: 'Ajoute ta clé d\'API {provider} pour utiliser ce modèle.',
           chooseModel: 'Choisir un modèle',
-          replyReadyTitle: 'Holan — Réponse prête', replyReadyIn: 'Réponse prête : {title}', replyInterrupted: 'La réponse a été interrompue. Renvoie ton message.',
+          replyReadyTitle: 'Holane — Réponse prête', replyReadyIn: 'Réponse prête : {title}', replyInterrupted: 'La réponse a été interrompue. Renvoie ton message.',
           thinking: 'Réflexion…', thoughtFor: 'A réfléchi pendant {n} secondes', justThought: 'A réfléchi un instant',
           screenshotTitle: "Capture d'écran", screenshotDefaultPrompt: "Analyse la capture d'écran jointe.",
           fileDefaultPrompt: 'Analyse le fichier joint.',
@@ -169,14 +169,14 @@ const I18N = {
           modelHint: 'Les réponses sont générées sur l\'appareil avec Apple Intelligence. Aucune clé API ; rien ne quitte votre appareil.',
           bridgeConnected: 'Connecté', bridgeNotConnected: 'Apple Intelligence indisponible — les réponses sont simulées',
           bridgeReconnecting: 'Reconnexion à Apple Intelligence…',
-          bridgeLost: "Connexion à Apple Intelligence perdue. Holan se reconnecte tout seul : renvoie ton message dans un instant.",
+          bridgeLost: "Connexion à Apple Intelligence perdue. Holane se reconnecte tout seul : renvoie ton message dans un instant.",
           exportData: 'Exporter les données', importData: 'Importer les données',
           importedData: 'Données importées', importFailed: "Impossible d'importer ce fichier",
           clearConversations: 'Effacer les conversations',
           clearConversationsHint: "Supprime les conversations locales. Les archives restent disponibles sauf suppression depuis Archives.",
           clearConfirm: 'Effacer toutes les conversations ?',
-          welcomeTitle: 'Bienvenue dans Holan', welcomeSub: 'Choisis ta langue et ton modèle pour commencer.',
-          getStarted: 'Commencer', needOnDevice: "Holan a besoin d'Apple Intelligence pour répondre.",
+          welcomeTitle: 'Bienvenue dans Holane', welcomeSub: 'Choisis ta langue et ton modèle pour commencer.',
+          getStarted: 'Commencer', needOnDevice: "Holane a besoin d'Apple Intelligence pour répondre.",
           quickActionsSection: 'Actions rapides',
           quickActionsHint: 'Tes actions apparaissent dans le menu + du champ de saisie et dans le menu clic droit sur les pages.',
           quickActionLabelPlaceholder: 'Nom (ex. Corrige mon anglais)',
@@ -300,7 +300,7 @@ async function sendNative(message, meta = {}) {
             const res = await api.runtime.sendNativeMessage(SAFARI_APP_ID, message);
             if (res !== undefined && res !== null) return res;
         } catch (err) {
-            console.warn(`[Holan popup] native bridge failed (attempt ${attempt + 1})`, err);
+            console.warn(`[Holane popup] native bridge failed (attempt ${attempt + 1})`, err);
         }
         meta.slowFailure = message?.type === 'generate' && Date.now() - startedAt > NATIVE_FAST_FAILURE_MS;
         if (attempt >= delays.length || meta.slowFailure) return null;
@@ -313,7 +313,7 @@ async function sendToBackground(message) {
     try {
         return await api.runtime.sendMessage(message);
     } catch (err) {
-        console.warn('[Holan popup] background message failed', err);
+        console.warn('[Holane popup] background message failed', err);
         return null;
     }
 }
@@ -324,7 +324,7 @@ async function localGet(key) {
         const result = await api.storage.local.get(key);
         return result?.[key];
     } catch (err) {
-        console.warn('[Holan popup] local storage read failed', err);
+        console.warn('[Holane popup] local storage read failed', err);
         return undefined;
     }
 }
@@ -334,7 +334,7 @@ async function localSet(key, value) {
     try {
         await api.storage.local.set({ [key]: value });
     } catch (err) {
-        console.warn('[Holan popup] local storage write failed', err);
+        console.warn('[Holane popup] local storage write failed', err);
     }
 }
 
@@ -456,7 +456,7 @@ async function boot() {
         await consumePendingAction();
         render();
         await maybeResumeStream();
-        watchPendingReplies().catch(err => console.warn('[Holan popup] pending replies', err));
+        watchPendingReplies().catch(err => console.warn('[Holane popup] pending replies', err));
         refreshMissingModelLists();
         await maybeShowOnboarding();
     } catch (err) {
@@ -683,7 +683,7 @@ async function importDataFile(event) {
         updateArchivePageButtonState();
         showToast(i18n().importedData || 'Data imported');
     } catch (err) {
-        console.warn('[Holan popup] import failed', err);
+        console.warn('[Holane popup] import failed', err);
         showToast(i18n().importFailed || 'Unable to import this file');
     }
 }
@@ -1382,7 +1382,7 @@ function watchOnDeviceStatus() {
     onDeviceWatchTimer = setTimeout(() => {
         onDeviceWatchTimer = null;
         if (document.hidden) { watchOnDeviceStatus(); return; }
-        refreshOnDeviceStatus().catch(err => console.warn('[Holan popup] on-device status', err));
+        refreshOnDeviceStatus().catch(err => console.warn('[Holane popup] on-device status', err));
     }, delay);
 }
 
@@ -1391,7 +1391,7 @@ document.addEventListener('visibilitychange', () => {
     clearTimeout(onDeviceWatchTimer);
     onDeviceWatchTimer = null;
     onDeviceWatchStep = 0;
-    refreshOnDeviceStatus().catch(err => console.warn('[Holan popup] on-device status', err));
+    refreshOnDeviceStatus().catch(err => console.warn('[Holane popup] on-device status', err));
 });
 
 // Surfaced instead of sending when the on-device model can't answer. The
@@ -2141,7 +2141,7 @@ async function archiveCurrentPage() {
         playArchiveSuccess();
         progress.finish(i18n().archivedPage || 'Page archived');
     } catch (err) {
-        console.warn('[Holan popup] archive failed', err);
+        console.warn('[Holane popup] archive failed', err);
         progress.stop();
         showToast(i18n().archiveFailed || 'Unable to archive this page');
     } finally {
@@ -2300,7 +2300,7 @@ async function archiveSummary(page, options = {}) {
         const generated = await generateArchiveSummary(page, source);
         return normalizeArchiveSummary(generated) || fallback;
     } catch (err) {
-        console.warn('[Holan popup] archive summary generation failed', err);
+        console.warn('[Holane popup] archive summary generation failed', err);
         return fallback;
     }
 }
@@ -2954,7 +2954,7 @@ async function gatherFullContext() {
         await waitForMotion(460);
         await addContextBrief(convo, context);
     } catch (err) {
-        console.warn('[Holan popup] gather failed', err);
+        console.warn('[Holane popup] gather failed', err);
         showToast(String(err?.message || err));
     } finally {
         state.gathering = false;
@@ -2994,7 +2994,7 @@ async function addContextBrief(convo, context) {
             const { system, prompt } = contextBriefRequest(context.sources);
             brief = parseContextBrief(await generateText(system, prompt, { maxTokens: 500 }));
         } catch (err) {
-            console.warn('[Holan popup] context brief failed', err);
+            console.warn('[Holane popup] context brief failed', err);
         }
     }
     if (state.stoppedIds.has(msg.id)) return;
@@ -3826,7 +3826,7 @@ function fillHeroTabs() {
 function renderHero() {
     const page = state.pageAttachments.find(att => att.isCurrent)
         || state.pageAttachments.find(att => att.kind === 'page' || att.kind === 'context');
-    if (els.heroTitle) els.heroTitle.textContent = page?.title || 'Holan';
+    if (els.heroTitle) els.heroTitle.textContent = page?.title || 'Holane';
     if (els.heroHost) els.heroHost.textContent = page?.subtitle || safeHost(page?.url || '') || '';
     if (els.heroFav) {
         if (page) applyFavicon(els.heroFav, { ...page, kind: 'page' });
@@ -4431,7 +4431,7 @@ async function updateConversationTitle(convo, options = {}) {
         const generated = await generateConversationTitle(convo);
         convo.title = normalizeGeneratedTitle(generated) || fallback;
     } catch (err) {
-        console.warn('[Holan popup] conversation title generation failed', err);
+        console.warn('[Holane popup] conversation title generation failed', err);
         convo.title = fallback;
     }
 }
@@ -4581,7 +4581,7 @@ function truncateTitle(text) {
 // ── Streaming ─────────────────────────────────────────────
 function buildGenerationRequest(convo, prompt, attachments = []) {
     const langName = LANGUAGES.find(([c]) => c === state.prefs.language)?.[1] || 'English';
-    const systemText = `You are Holan, a helpful AI assistant. Answer the user's request directly and concisely. Do not introduce yourself, state your name, or mention who created or developed you unless the user explicitly asks, and never begin a reply with phrases like "I am Holan" or "As an AI". You MUST always respond in ${langName} regardless of the input language. Use Markdown when helpful, but write in natural prose: never format your entire answer as JSON or wrap it in a code block unless the user explicitly asks for that format. If the provided page or document context lacks the information you need, say briefly what is missing and ask for it once instead of repeating a disclaimer.`;
+    const systemText = `You are Holane, a helpful AI assistant. Answer the user's request directly and concisely. Do not introduce yourself, state your name, or mention who created or developed you unless the user explicitly asks, and never begin a reply with phrases like "I am Holane" or "As an AI". You MUST always respond in ${langName} regardless of the input language. Use Markdown when helpful, but write in natural prose: never format your entire answer as JSON or wrap it in a code block unless the user explicitly asks for that format. If the provided page or document context lacks the information you need, say briefly what is missing and ask for it once instead of repeating a disclaimer.`;
 
     // The on-device model is text-only: binary attachments (images, PDFs) cannot
     // be sent. `promptWithAttachmentContext` already folds page text, selections
@@ -4656,7 +4656,7 @@ async function generateOnDevice(convo, messageId, prompt, attachments = []) {
             ...request,
             conversationId: convo.id,
             messageId,
-            notificationTitle: i18n().replyReadyTitle || 'Holan',
+            notificationTitle: i18n().replyReadyTitle || 'Holane',
         };
         let res = null;
         const meta = {};
@@ -4688,7 +4688,7 @@ async function generateOnDevice(convo, messageId, prompt, attachments = []) {
             const text = res.text || '(empty response)';
             await revealProgressively(messageId, text);
         } else if (res.error === 'unknown type generate') {
-            showError(messageId, 'The Holan app is out of date. Rebuild and relaunch it, then re-enable the extension in Safari.');
+            showError(messageId, 'The Holane app is out of date. Rebuild and relaunch it, then re-enable the extension in Safari.');
         } else {
             showError(messageId, res.reason || res.error || 'Generation failed');
         }
@@ -4923,7 +4923,7 @@ function noteReplyElsewhere(convo) {
     }
     convo.unreadReply = true;
     const template = i18n().replyReadyIn || 'Response ready: {title}';
-    showToast(template.replace('{title}', convo.title || 'Holan'), { duration: 3500 });
+    showToast(template.replace('{title}', convo.title || 'Holane'), { duration: 3500 });
 }
 
 /** Opens the panel on a reply that finished while it was closed. */

@@ -7,7 +7,7 @@
 //  (JSON file in the App Group container).
 //
 //  Also runs on-device text generation via the Foundation Models framework
-//  (Apple Intelligence), which is the only generation path Holan has.
+//  (Apple Intelligence), which is the only generation path Holane has.
 //  Safari's native messaging is request/response, so generation returns the
 //  full reply at once rather than streaming token-by-token.
 //
@@ -182,7 +182,7 @@ private enum ReplyNotifier {
         do {
             try await center.add(request)
         } catch {
-            os_log(.default, "Holan native: notification not scheduled: %@", error.localizedDescription)
+            os_log(.default, "Holane native: notification not scheduled: %@", error.localizedDescription)
         }
     }
 
@@ -218,14 +218,14 @@ private func onDeviceUnavailableReason() -> String? {
         case .unavailable(.deviceNotEligible):
             return "This device doesn't support Apple Intelligence."
         case .unavailable(.appleIntelligenceNotEnabled):
-            return "Turn on Apple Intelligence in System Settings (Apple Intelligence & Siri) to use Holan."
+            return "Turn on Apple Intelligence in System Settings (Apple Intelligence & Siri) to use Holane."
         case .unavailable(.modelNotReady):
             return "The on-device model is still downloading or preparing. Try again in a few minutes."
         case .unavailable:
             return "The on-device model is currently unavailable."
         }
     }
-    return "This system needs macOS 26 or iOS 26 (with Apple Intelligence) for Holan."
+    return "This system needs macOS 26 or iOS 26 (with Apple Intelligence) for Holane."
 }
 
 /// A stable code for the model's state, read by the popup: `notReady` means
@@ -330,7 +330,7 @@ private enum OnDeviceGenerator {
         } catch let error as LanguageModelSession.GenerationError {
             switch error {
             case .assetsUnavailable, .rateLimited:
-                os_log(.default, "Holan native: transient generation error, retrying: %@", String(describing: error))
+                os_log(.default, "Holane native: transient generation error, retrying: %@", String(describing: error))
                 try? await Task.sleep(for: .seconds(1))
                 guard await waitUntilAvailable(model) else { throw error }
                 return try await respondOnce(
@@ -410,7 +410,7 @@ private enum OnDeviceGenerator {
         case .deviceNotEligible:
             return "This device doesn't support Apple Intelligence."
         case .appleIntelligenceNotEnabled:
-            return "Turn on Apple Intelligence in System Settings to use Holan."
+            return "Turn on Apple Intelligence in System Settings to use Holane."
         case .modelNotReady:
             return "The on-device model is still preparing. Try again shortly."
         @unknown default:
@@ -421,9 +421,9 @@ private enum OnDeviceGenerator {
     private static func defaultInstructions(language: String?) -> String {
         let langName = displayName(for: language)
         return """
-        You are Holan, a helpful AI assistant. Answer the user's request directly and concisely. \
+        You are Holane, a helpful AI assistant. Answer the user's request directly and concisely. \
         Do not introduce yourself, state your name, or mention who created or developed you unless \
-        the user explicitly asks, and never begin a reply with phrases like "I am Holan" or "As an AI". \
+        the user explicitly asks, and never begin a reply with phrases like "I am Holane" or "As an AI". \
         You MUST always respond in \(langName) regardless of the input language. \
         Use Markdown when helpful, but write in natural prose: never format your entire answer as \
         JSON or wrap it in a code block unless the user explicitly asks for that format. \
@@ -456,7 +456,7 @@ class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
         let request = context.inputItems.first as? NSExtensionItem
         let message = request?.userInfo?[SFExtensionMessageKey]
 
-        os_log(.default, "Holan native: received %@", String(describing: message))
+        os_log(.default, "Holane native: received %@", String(describing: message))
 
         // On-device generation is async, but we must finish it *before* returning
         // from beginRequest. If we return early and complete from a detached Task,
@@ -516,7 +516,7 @@ class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
             return [
                 "ok": false,
                 "error": "unavailable",
-                "reason": "Holan needs macOS 26 or iOS 26 for on-device responses.",
+                "reason": "Holane needs macOS 26 or iOS 26 for on-device responses.",
             ]
         }
     }
@@ -535,7 +535,7 @@ class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
             : "Error: \((result["reason"] as? String) ?? (result["error"] as? String) ?? "Generation failed")"
         ReplyStore.save(conversationID: conversationID, messageID: messageID, text: text)
 
-        let title = ok ? ((dict["notificationTitle"] as? String) ?? "Holan") : "Holan"
+        let title = ok ? ((dict["notificationTitle"] as? String) ?? "Holane") : "Holane"
         await ReplyNotifier.schedule(messageID: messageID, title: title, body: ReplyNotifier.excerpt(text))
     }
 

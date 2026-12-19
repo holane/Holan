@@ -2,7 +2,7 @@
 //  QuickAsk.swift
 //  macOS (App)
 //
-//  "Quick Ask" — a floating panel that brings Holan in front of any app.
+//  "Quick Ask" — a floating panel that brings Holane in front of any app.
 //  Triggered by a global hotkey (⌥Space) or the menu-bar item. Pre-fills the
 //  foreground app's selected text (or the clipboard) as context and streams a reply.
 //
@@ -128,7 +128,7 @@ final class GlobalHotKey {
         )
         guard installStatus == noErr else { return nil }
 
-        // Signature 'HLN!' keeps the hot key unique to Holan.
+        // Signature 'HLN!' keeps the hot key unique to Holane.
         let hotKeyID = EventHotKeyID(signature: OSType(0x484C_4E21), id: 1)
         let registerStatus = RegisterEventHotKey(
             keyCode, modifiers, hotKeyID,
@@ -263,7 +263,7 @@ final class QuickAskModel {
                 )
             } else {
                 throw FoundationModelError.unavailable(
-                    "Holan needs macOS 26 or later for on-device responses."
+                    "Holane needs macOS 26 or later for on-device responses."
                 )
             }
             for try await accumulated in stream {
@@ -536,7 +536,7 @@ final class QuickAskController: NSObject, NSWindowDelegate {
         guard let state else { return }
         requestAXPermissionIfNeeded()
 
-        // Capture the foreground app's selection BEFORE activating Holan — once we
+        // Capture the foreground app's selection BEFORE activating Holane — once we
         // steal focus the system-wide focused element becomes ours, not theirs.
         let selection = SelectionReader.selectedText()
         model.reset(

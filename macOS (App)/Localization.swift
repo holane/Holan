@@ -67,7 +67,7 @@ enum L10n {
     }
 
     private static let en: [L10nKey: String] = [
-        .needOnDevice: "Holan needs Apple Intelligence to reply.",
+        .needOnDevice: "Holane needs Apple Intelligence to reply.",
         .summary: "Summarize",
         .explain: "Explain",
         .analyze: "Analyze",
@@ -93,14 +93,14 @@ enum L10n {
         .quickAskShortcutHint: "Summon Quick Ask from any app with this shortcut.",
         .quickAskRecording: "Press shortcut…",
         .quickAskReset: "Reset to default",
-        .quitHolan: "Quit Holan",
+        .quitHolan: "Quit Holane",
         .tabSetup: "Setup",
         .tabShortcuts: "Shortcuts",
         .safariExtension: "Safari extension",
         .extOn: "On in Safari",
         .extOff: "Off — turn it on",
         .extUnknown: "Checking…",
-        .extBody: "Holan lives in Safari's toolbar. Turn it on, then allow it on every website so it can read the page you're on.",
+        .extBody: "Holane lives in Safari's toolbar. Turn it on, then allow it on every website so it can read the page you're on.",
         .openSafariSettings: "Open Safari settings",
         .aiReady: "Ready, on this Mac",
         .aiOff: "Unavailable",
@@ -113,7 +113,7 @@ enum L10n {
         .axAllow: "Allow",
         .appearance: "Language & look",
         .appearanceBody: "Shared with the Safari extension.",
-        .scOpen: "Open Holan",
+        .scOpen: "Open Holane",
         .scOpenSub: "⌃⇧H in Safari",
         .scOpenBody: "Opens the panel on the page you're reading. The page is attached to your question automatically.",
         .scSummarize: "Summarize the page",
@@ -136,24 +136,24 @@ enum L10n {
         .wBattery: "Battery",
         .wBatterySub: "Charge and time left",
         .wBatteryBody: "Your Mac's charge level and how long it has left, or until it's full.",
-        .wAddHint: "Right-click the desktop › Edit Widgets…, then look for Holan.",
+        .wAddHint: "Right-click the desktop › Edit Widgets…, then look for Holane.",
         .wCalendar: "Calendar",
         .wCalOn: "Access granted",
         .wCalOff: "Not allowed yet",
         .wCalDenied: "Access denied",
         .wCalBody: "Up next and Today read your calendars on this Mac. Nothing leaves it.",
         .wCalAllow: "Allow calendar access",
-        .wCalDeniedBody: "Turn on Holan in System Settings › Privacy & Security › Calendars.",
+        .wCalDeniedBody: "Turn on Holane in System Settings › Privacy & Security › Calendars.",
         .openPrivacySettings: "Open Privacy settings",
         .wLogin: "Open at login",
         .wLoginOn: "On",
         .wLoginOff: "Off",
-        .wLoginBody: "Holan stays in the menu bar to keep the battery and calendar widgets current, with Quick Ask one shortcut away.",
-        .wLoginToggle: "Open Holan when you log in",
+        .wLoginBody: "Holane stays in the menu bar to keep the battery and calendar widgets current, with Quick Ask one shortcut away.",
+        .wLoginToggle: "Open Holane when you log in",
     ]
 
     private static let fr: [L10nKey: String] = [
-        .needOnDevice: "Holan a besoin d'Apple Intelligence pour répondre.",
+        .needOnDevice: "Holane a besoin d'Apple Intelligence pour répondre.",
         .summary: "Résumer",
         .explain: "Expliquer",
         .analyze: "Analyser",
@@ -179,14 +179,14 @@ enum L10n {
         .quickAskShortcutHint: "Ouvrez Question rapide depuis n'importe quelle app avec ce raccourci.",
         .quickAskRecording: "Appuyez sur le raccourci…",
         .quickAskReset: "Réinitialiser par défaut",
-        .quitHolan: "Quitter Holan",
+        .quitHolan: "Quitter Holane",
         .tabSetup: "Configuration",
         .tabShortcuts: "Raccourcis",
         .safariExtension: "Extension Safari",
         .extOn: "Activée dans Safari",
         .extOff: "Désactivée — à activer",
         .extUnknown: "Vérification…",
-        .extBody: "Holan vit dans la barre d'outils de Safari. Active-le, puis autorise-le sur tous les sites pour qu'il puisse lire la page ouverte.",
+        .extBody: "Holane vit dans la barre d'outils de Safari. Active-le, puis autorise-le sur tous les sites pour qu'il puisse lire la page ouverte.",
         .openSafariSettings: "Ouvrir les réglages de Safari",
         .aiReady: "Prête, sur ce Mac",
         .aiOff: "Indisponible",
@@ -199,7 +199,7 @@ enum L10n {
         .axAllow: "Autoriser",
         .appearance: "Langue et apparence",
         .appearanceBody: "Partagés avec l'extension Safari.",
-        .scOpen: "Ouvrir Holan",
+        .scOpen: "Ouvrir Holane",
         .scOpenSub: "⌃⇧H dans Safari",
         .scOpenBody: "Ouvre le panneau sur la page que tu lis. La page est jointe automatiquement à ta question.",
         .scSummarize: "Résumer la page",
@@ -222,20 +222,20 @@ enum L10n {
         .wBattery: "Batterie",
         .wBatterySub: "Charge et autonomie",
         .wBatteryBody: "Le niveau de charge du Mac et le temps qu'il lui reste, ou avant la charge complète.",
-        .wAddHint: "Clic droit sur le bureau › Modifier les widgets…, puis cherchez Holan.",
+        .wAddHint: "Clic droit sur le bureau › Modifier les widgets…, puis cherchez Holane.",
         .wCalendar: "Calendrier",
         .wCalOn: "Accès autorisé",
         .wCalOff: "Pas encore autorisé",
         .wCalDenied: "Accès refusé",
         .wCalBody: "Prochain événement et Aujourd'hui lisent vos calendriers sur ce Mac. Rien n'en sort.",
         .wCalAllow: "Autoriser l'accès au calendrier",
-        .wCalDeniedBody: "Activez Holan dans Réglages Système › Confidentialité et sécurité › Calendriers.",
+        .wCalDeniedBody: "Activez Holane dans Réglages Système › Confidentialité et sécurité › Calendriers.",
         .openPrivacySettings: "Ouvrir les réglages de confidentialité",
         .wLogin: "Ouvrir au démarrage",
         .wLoginOn: "Activé",
         .wLoginOff: "Désactivé",
-        .wLoginBody: "Holan reste dans la barre des menus pour garder les widgets batterie et calendrier à jour, avec Quick Ask à portée de raccourci.",
-        .wLoginToggle: "Ouvrir Holan à l'ouverture de session",
+        .wLoginBody: "Holane reste dans la barre des menus pour garder les widgets batterie et calendrier à jour, avec Quick Ask à portée de raccourci.",
+        .wLoginToggle: "Ouvrir Holane à l'ouverture de session",
     ]
 
     private static let es: [L10nKey: String] = [
@@ -263,7 +263,7 @@ enum L10n {
         .quickAskShortcutHint: "Abre Pregunta rápida desde cualquier app con este atajo.",
         .quickAskRecording: "Pulsa el atajo…",
         .quickAskReset: "Restablecer",
-        .quitHolan: "Salir de Holan",
+        .quitHolan: "Salir de Holane",
     ]
 
     private static let de: [L10nKey: String] = [
@@ -291,7 +291,7 @@ enum L10n {
         .quickAskShortcutHint: "Rufe Schnellfrage aus jeder App mit diesem Kurzbefehl auf.",
         .quickAskRecording: "Kurzbefehl drücken…",
         .quickAskReset: "Zurücksetzen",
-        .quitHolan: "Holan beenden",
+        .quitHolan: "Holane beenden",
     ]
 
     private static let it: [L10nKey: String] = [
@@ -319,7 +319,7 @@ enum L10n {
         .quickAskShortcutHint: "Apri Domanda rapida da qualsiasi app con questa scorciatoia.",
         .quickAskRecording: "Premi la scorciatoia…",
         .quickAskReset: "Ripristina predefinito",
-        .quitHolan: "Esci da Holan",
+        .quitHolan: "Esci da Holane",
     ]
 
     private static let pt: [L10nKey: String] = [
@@ -347,7 +347,7 @@ enum L10n {
         .quickAskShortcutHint: "Abra Pergunta rápida de qualquer app com este atalho.",
         .quickAskRecording: "Pressione o atalho…",
         .quickAskReset: "Restaurar padrão",
-        .quitHolan: "Sair do Holan",
+        .quitHolan: "Sair do Holane",
     ]
 
     private static let nl: [L10nKey: String] = [
@@ -375,7 +375,7 @@ enum L10n {
         .quickAskShortcutHint: "Open Snelle vraag vanuit elke app met deze sneltoets.",
         .quickAskRecording: "Druk op de sneltoets…",
         .quickAskReset: "Standaard herstellen",
-        .quitHolan: "Holan afsluiten",
+        .quitHolan: "Holane afsluiten",
     ]
 
     private static let ja: [L10nKey: String] = [
@@ -403,7 +403,7 @@ enum L10n {
         .quickAskShortcutHint: "このショートカットでどのアプリからでもクイック質問を呼び出せます。",
         .quickAskRecording: "ショートカットを押してください…",
         .quickAskReset: "デフォルトに戻す",
-        .quitHolan: "Holan を終了",
+        .quitHolan: "Holane を終了",
     ]
 
     private static let zh: [L10nKey: String] = [
@@ -431,7 +431,7 @@ enum L10n {
         .quickAskShortcutHint: "使用此快捷键可在任何应用中唤出快速提问。",
         .quickAskRecording: "请按快捷键…",
         .quickAskReset: "恢复默认",
-        .quitHolan: "退出 Holan",
+        .quitHolan: "退出 Holane",
     ]
 
     private static let ko: [L10nKey: String] = [
@@ -459,7 +459,7 @@ enum L10n {
         .quickAskShortcutHint: "이 단축키로 어떤 앱에서든 빠른 질문을 불러옵니다.",
         .quickAskRecording: "단축키를 누르세요…",
         .quickAskReset: "기본값으로 재설정",
-        .quitHolan: "Holan 종료",
+        .quitHolan: "Holane 종료",
     ]
 
     private static let ar: [L10nKey: String] = [
@@ -487,7 +487,7 @@ enum L10n {
         .quickAskShortcutHint: "استدعِ سؤالا سريعا من أي تطبيق بهذا الاختصار.",
         .quickAskRecording: "اضغط على الاختصار…",
         .quickAskReset: "إعادة التعيين الافتراضي",
-        .quitHolan: "إنهاء Holan",
+        .quitHolan: "إنهاء Holane",
     ]
 
     private static let ru: [L10nKey: String] = [
@@ -515,6 +515,6 @@ enum L10n {
         .quickAskShortcutHint: "Вызывайте Быстрый вопрос из любого приложения этим сочетанием.",
         .quickAskRecording: "Нажмите сочетание…",
         .quickAskReset: "Сбросить по умолчанию",
-        .quitHolan: "Выйти из Holan",
+        .quitHolan: "Выйти из Holane",
     ]
 }

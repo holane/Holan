@@ -143,7 +143,7 @@ struct CalendarAccessNeeded: View {
             Image(systemName: "calendar.badge.exclamationmark")
                 .font(.system(size: 22))
                 .foregroundStyle(Palette(mode: mode)(Theme.yellow))
-            Text("Ouvrez Holan pour autoriser le calendrier")
+            Text("Ouvrez Holane pour autoriser le calendrier")
                 .font(.system(size: 12, weight: .medium))
                 .foregroundStyle(.white)
         }

@@ -2,10 +2,10 @@
 //  HolanApp.swift
 //  macOS (App)
 //
-//  Host app for the Holan Safari extension and the desktop widgets: the
+//  Host app for the Holane Safari extension and the desktop widgets: the
 //  companion window (ContentView.swift), the Quick Ask panel, and the model that keeps the widgets fed (WidgetsModel.swift).
 //
-//  `Holan --snapshot [file.png]` renders the widgets to a PNG and quits
+//  `Holane --snapshot [file.png]` renders the widgets to a PNG and quits
 //  (WidgetsSnapshot.swift).
 //
 
@@ -26,7 +26,7 @@ struct HolanApp: App {
     }
 
     var body: some Scene {
-        Window("Holan", id: "main") {
+        Window("Holane", id: "main") {
             CompanionView(showQuickAsk: { quickAsk.show() })
                 .environment(state)
                 .environment(widgets)

@@ -2,7 +2,7 @@
 //  WidgetsSnapshot.swift
 //  macOS (App)
 //
-//  `Holan --snapshot [file.png]` saves a PNG of the desktop widgets, to
+//  `Holane --snapshot [file.png]` saves a PNG of the desktop widgets, to
 //  check their rendering without the desktop. Rows: this Mac's real data,
 //  an empty calendar, sample data, and sample data in monochrome. In the
 //  sandboxed build the PNG can only be written inside the app's container.

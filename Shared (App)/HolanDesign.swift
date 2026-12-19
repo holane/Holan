@@ -48,7 +48,7 @@ enum HolanPalette {
 
 // MARK: - Logo
 
-/// The Holan mark drawn natively: a cursive "h" written in one pen stroke
+/// The Holane mark drawn natively: a cursive "h" written in one pen stroke
 /// across a terracotta disc. Same paths as `images/logo/holan-logo.svg`
 /// (1024 × 1024 artboard); the stroke is near-black, or near-white in dark
 /// mode so the parts outside the disc stay visible. It is opaque: a
@@ -78,7 +78,7 @@ struct HolanMark: View {
                            style: StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round))
         }
         .aspectRatio(Self.frame.width / Self.frame.height, contentMode: .fit)
-        .accessibilityLabel("Holan")
+        .accessibilityLabel("Holane")
     }
 
     /// Reads the "M x y C x y x y x y … Z" subset the logo paths use.
